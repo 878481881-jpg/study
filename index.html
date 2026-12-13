@@ -3152,6 +3152,96 @@
     text-align: center;
     max-width: 820px;
   }
+  /* 功能板块切换弹窗 */
+  .sec-switch-modal-card {
+    max-width: 400px;
+    width: calc(100vw - 32px);
+  }
+  .sec-switch-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 4px 0 2px;
+  }
+  .sec-switch-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    padding: 13px 14px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+  .sec-switch-item:hover {
+    border-color: var(--primary);
+    background: var(--primary-tint);
+    transform: translateY(-1px);
+  }
+  .sec-switch-item.active {
+    border-color: var(--primary);
+    background: var(--primary-tint);
+    box-shadow: 0 2px 8px rgba(15, 118, 110, 0.10);
+  }
+  .sec-switch-item.is-gaokao:hover,
+  .sec-switch-item.is-gaokao.active {
+    border-color: var(--indigo);
+    background: var(--indigo-soft);
+    box-shadow: 0 2px 8px rgba(79, 70, 229, 0.10);
+  }
+  .sec-switch-left {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+  .sec-switch-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    background: var(--surface-muted);
+    flex-shrink: 0;
+  }
+  .sec-switch-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .sec-switch-desc {
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-top: 2px;
+    line-height: 1.35;
+  }
+  .sec-switch-tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--primary);
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .sec-switch-item.is-gaokao .sec-switch-tag {
+    background: var(--indigo);
+  }
+  .sec-switch-arrow {
+    font-size: 15px;
+    color: var(--ink-muted);
+    flex-shrink: 0;
+  }
+
   .img-lightbox-close {
     position: fixed;
     top: max(14px, env(safe-area-inset-top));
@@ -3180,6 +3270,361 @@
     .gk-img-grid { grid-template-columns: 1fr; }
     .gk-img { max-height: 300px; }
   }
+
+  /* =========================================================================
+     整体页面视觉与排版精修（桌面端 + 移动端统一质感）
+     ========================================================================= */
+  :root {
+    --bg: #F6F5F1;
+    --surface: #FFFFFF;
+    --surface-soft: #FAF9F5;
+    --surface-muted: #EFECE5;
+    --border: #E5E1D8;
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.03);
+    --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.06), 0 2px 6px rgba(15, 23, 42, 0.03);
+    --shadow-lg: 0 14px 34px rgba(15, 23, 42, 0.07), 0 4px 12px rgba(15, 23, 42, 0.04);
+    --radius: 14px;
+  }
+
+  /* 精致细滚动条 */
+  .chapter-list::-webkit-scrollbar,
+  .workspace-scroll::-webkit-scrollbar,
+  .top-nav-strip::-webkit-scrollbar,
+  .filter-page-body::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .chapter-list::-webkit-scrollbar-track,
+  .workspace-scroll::-webkit-scrollbar-track,
+  .top-nav-strip::-webkit-scrollbar-track,
+  .filter-page-body::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .chapter-list::-webkit-scrollbar-thumb,
+  .workspace-scroll::-webkit-scrollbar-thumb,
+  .top-nav-strip::-webkit-scrollbar-thumb,
+  .filter-page-body::-webkit-scrollbar-thumb {
+    background: rgba(100, 116, 139, 0.24);
+    border-radius: 999px;
+  }
+  .chapter-list::-webkit-scrollbar-thumb:hover,
+  .workspace-scroll::-webkit-scrollbar-thumb:hover {
+    background: rgba(100, 116, 139, 0.42);
+  }
+
+  /* 按钮与交互微动效 */
+  .btn {
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease;
+  }
+  .btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+  .btn-primary {
+    box-shadow: 0 2px 6px rgba(15, 118, 110, 0.18);
+  }
+  .btn-primary:hover:not(:disabled) {
+    box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+  }
+  .btn-indigo {
+    box-shadow: 0 2px 6px rgba(67, 56, 202, 0.20);
+  }
+  .btn-indigo:hover:not(:disabled) {
+    box-shadow: 0 4px 12px rgba(67, 56, 202, 0.28);
+  }
+
+  /* 首页整体平衡与高级感 */
+  .home-page {
+    background:
+      radial-gradient(ellipse 68% 45% at 10% 0%, rgba(15, 118, 110, 0.09) 0%, transparent 65%),
+      radial-gradient(ellipse 60% 45% at 92% 4%, rgba(67, 56, 202, 0.08) 0%, transparent 62%),
+      var(--bg);
+    padding: 36px 24px 64px;
+  }
+  .home-container {
+    max-width: 1060px;
+    gap: 24px;
+  }
+  .home-hero {
+    border-radius: 20px;
+    padding: 28px 30px;
+    background: linear-gradient(180deg, #FFFFFF 0%, #FDFCFA 100%);
+    border-color: rgba(226, 223, 213, 0.9);
+  }
+  .home-mini-stat {
+    min-width: 104px;
+    padding: 10px 16px;
+    border-radius: 14px;
+    background: var(--surface-soft);
+    transition: transform 0.16s ease, border-color 0.16s ease;
+  }
+  .home-mini-stat:hover {
+    transform: translateY(-1px);
+    border-color: var(--border-strong);
+  }
+  .home-grid {
+    gap: 22px;
+    align-items: stretch;
+  }
+  .home-card {
+    border-radius: 20px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .home-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.09);
+  }
+  .home-card-body {
+    padding: 24px 26px 26px;
+    justify-content: space-between;
+  }
+  .home-sub-btn {
+    border-radius: 14px;
+    transition: all 0.16s ease;
+  }
+  .home-sub-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+  }
+  .home-gk-summary {
+    flex: 1;
+    justify-content: space-between;
+    padding: 18px;
+    border-radius: 14px;
+    gap: 16px;
+    margin: 2px 0 0;
+  }
+  .home-gk-metric {
+    padding: 12px 10px;
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  }
+  .home-footer-bar {
+    padding: 14px 20px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid var(--border);
+  }
+
+  /* 侧边栏目录层次与高亮优化 */
+  .sidebar {
+    background: linear-gradient(180deg, #FFFFFF 0%, #FDFCFA 100%);
+    box-shadow: 2px 0 14px rgba(15, 23, 42, 0.03);
+  }
+  .sidebar-header {
+    padding: 16px 16px 13px;
+  }
+  .brand-badge {
+    background: linear-gradient(135deg, var(--primary) 0%, #14B8A6 100%);
+    box-shadow: 0 3px 8px rgba(15, 118, 110, 0.22);
+  }
+  .section-switcher {
+    border-radius: 11px;
+    padding: 3px;
+    background: var(--surface-muted);
+    border: 1px solid rgba(226, 223, 213, 0.85);
+  }
+  .section-btn {
+    border-radius: 8px;
+    font-weight: 700;
+    transition: all 0.16s ease;
+  }
+  .search-input {
+    border-radius: 10px;
+    background: var(--surface-soft);
+    transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .search-input:focus {
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.10);
+  }
+  .module-group-title {
+    font-size: 11.5px;
+    letter-spacing: 0.03em;
+    padding: 10px 8px 5px;
+    color: var(--ink-muted);
+  }
+  .chapter-item {
+    position: relative;
+    border-radius: 11px;
+    padding: 10px 12px;
+    transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .chapter-item:hover {
+    background: var(--surface-soft);
+  }
+  .chapter-item.active {
+    box-shadow: 0 2px 8px rgba(15, 118, 110, 0.08);
+  }
+  .chapter-item.active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 3.5px;
+    border-radius: 0 4px 4px 0;
+    background: var(--primary);
+  }
+  .gk-select {
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .gk-select:focus {
+    box-shadow: 0 0 0 3px rgba(67, 56, 202, 0.10);
+  }
+
+  /* 顶部 HUD 导航栏玻璃拟态与居中对齐 */
+  .top-hud-bar {
+    background: rgba(255, 255, 255, 0.90);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(226, 223, 213, 0.9);
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.035);
+  }
+  .top-hud-title {
+    letter-spacing: -0.01em;
+  }
+  .nav-pill {
+    border-radius: 8px;
+    font-weight: 700;
+    transition: transform 0.12s ease, background-color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+  }
+  .nav-pill:hover {
+    transform: translateY(-1px);
+  }
+  .nav-pill.current {
+    box-shadow: 0 2px 8px rgba(15, 118, 110, 0.24);
+  }
+
+  /* 主工作区卡片（知识点卡 & 题目卡）精排质感 */
+  .workspace-inner {
+    max-width: 860px;
+    padding-bottom: 48px;
+  }
+  .note-card,
+  .q-card {
+    border-radius: 16px;
+    border: 1px solid rgba(226, 223, 213, 0.92);
+    box-shadow: var(--shadow-md);
+    transition: box-shadow 0.18s ease;
+  }
+  .note-card:hover,
+  .q-card:hover {
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.07);
+  }
+  .q-meta-row {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--surface-muted);
+  }
+  .option-btn {
+    border-radius: 12px;
+    padding: 12px 14px;
+    border-width: 1.5px;
+    transition: all 0.15s ease;
+  }
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: var(--primary-tint);
+    transform: translateX(2px);
+  }
+  .option-letter {
+    border-radius: 8px;
+    font-weight: 800;
+  }
+
+  /* 高考真题材料区与图片框精修 */
+  .gk-group-box {
+    background: linear-gradient(180deg, #FAF9F6 0%, #F7F5EF 100%);
+    border: 1px solid var(--border);
+    border-left: 3.5px solid var(--indigo);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .gk-figure {
+    border-radius: 12px;
+    background: #fff;
+    border: 1px solid var(--border);
+    padding: 8px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+  .gk-figure:hover {
+    box-shadow: var(--shadow-md);
+  }
+  .gk-img {
+    cursor: zoom-in;
+    border-radius: 8px;
+  }
+  .gk-chapter-chip-wrap {
+    border-radius: 999px;
+    transition: transform 0.14s ease, box-shadow 0.14s ease;
+  }
+  .gk-chapter-chip-wrap:hover {
+    transform: translateY(-1px);
+  }
+
+  /* 底部翻页栏 */
+  .card-pager {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin-top: 18px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* 弹窗磨砂遮罩与入场动效 */
+  @keyframes modalPopIn {
+    from { opacity: 0; transform: translateY(8px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .modal-backdrop {
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+  .modal-backdrop.open .modal-card {
+    animation: modalPopIn 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    border-radius: 18px;
+    box-shadow: 0 22px 54px rgba(15, 23, 42, 0.18);
+  }
+
+  /* 移动端顶栏、底栏与小屏布局优化 */
+  @media (max-width: 900px) {
+    .mobile-topbar {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(226, 223, 213, 0.9);
+      padding: max(8px, env(safe-area-inset-top)) 12px 8px;
+    }
+    .mobile-bottom-bar {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid rgba(226, 223, 213, 0.92);
+      box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.06);
+    }
+    .home-gk-metrics {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .home-gk-metric {
+      padding: 10px 6px;
+    }
+    .home-gk-metric-val {
+      font-size: 16px;
+    }
+    .home-footer-bar {
+      padding: 12px 14px;
+    }
+    .note-card,
+    .q-card {
+      border-radius: 14px;
+    }
+    .card-pager .shortcut-hint {
+      display: none;
+    }
+  }
 </style>
 </head>
 <body>
@@ -3197,7 +3642,6 @@
           <span>高中地理学习与过关</span>
         </div>
         <div style="display:flex;align-items:center;gap:5px;">
-          <button id="sidebarHomeBtn" class="home-back-btn" title="返回主页面">🏠 首页</button>
           <button id="closeSidebarBtn" class="sidebar-close-btn" title="收起目录">✕</button>
         </div>
       </div>
@@ -3236,7 +3680,6 @@
   <main class="main">
     <div class="mobile-topbar">
       <div class="mobile-topbar-left">
-        <button id="mobileHomeBtn" class="btn mobile-icon-btn" title="返回主页面">🏠</button>
         <button id="openSidebarBtn" class="btn mobile-icon-btn" title="目录">☰</button>
         <strong id="mobileChapterTitle" style="font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">高中地理学习与过关</strong>
       </div>
@@ -3246,7 +3689,7 @@
           <button id="mobFzIncBtn" class="fz-btn" title="放大字号">A+</button>
         </div>
         <button id="mobileFilterToggle" class="btn mobile-icon-btn" title="展开筛选、进度与题号">筛选</button>
-        <button id="mobileSectionToggle" class="btn btn-primary mobile-icon-btn">刷题</button>
+        <button id="mobileSectionToggle" class="btn btn-primary mobile-icon-btn" title="切换功能板块">切换</button>
       </div>
     </div>
     <div id="topHudBar" class="top-hud-bar hidden"></div>
@@ -3261,6 +3704,55 @@
 
 <!-- Independent Filter & Settings Page -->
 <div id="filterPageOverlay" class="filter-page-overlay" aria-hidden="true"></div>
+
+<!-- Section Switcher Modal -->
+<div id="sectionSwitchModal" class="modal-backdrop" aria-hidden="true">
+  <div class="modal-card sec-switch-modal-card" role="dialog" aria-modal="true" aria-label="切换学习板块">
+    <div class="modal-header">
+      <h2>切换板块</h2>
+      <button id="closeSectionSwitchModal" class="btn btn-sm">关闭</button>
+    </div>
+    <div class="modal-body">
+      <div class="sec-switch-list">
+        <button class="sec-switch-item" data-modal-switch-sec="study">
+          <div class="sec-switch-left">
+            <span class="sec-switch-icon">📖</span>
+            <div>
+              <div class="sec-switch-title">知识点学习</div>
+              <div class="sec-switch-desc">逐卡精学、关键词遮罩自测与专题梳理</div>
+            </div>
+          </div>
+          <span class="sec-switch-tag" data-sec-badge="study" style="display:none;">当前</span>
+          <span class="sec-switch-arrow" data-sec-arrow="study">›</span>
+        </button>
+
+        <button class="sec-switch-item" data-modal-switch-sec="quiz">
+          <div class="sec-switch-left">
+            <span class="sec-switch-icon">✍️</span>
+            <div>
+              <div class="sec-switch-title">知识点刷题</div>
+              <div class="sec-switch-desc">选择即时判分、填空核对与简答采分点自评</div>
+            </div>
+          </div>
+          <span class="sec-switch-tag" data-sec-badge="quiz" style="display:none;">当前</span>
+          <span class="sec-switch-arrow" data-sec-arrow="quiz">›</span>
+        </button>
+
+        <button class="sec-switch-item is-gaokao" data-modal-switch-sec="gaokao">
+          <div class="sec-switch-left">
+            <span class="sec-switch-icon">🎯</span>
+            <div>
+              <div class="sec-switch-title">高考题检验</div>
+              <div class="sec-switch-desc">按历年真题卷或按 26 章考点汇总实战检验</div>
+            </div>
+          </div>
+          <span class="sec-switch-tag" data-sec-badge="gaokao" style="display:none;">当前</span>
+          <span class="sec-switch-arrow" data-sec-arrow="gaokao">›</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- Format Specification Modal -->
 <div id="formatModal" class="modal-backdrop">
@@ -4509,7 +5001,7 @@
     document.getElementById("secGaokaoBtn")?.classList.toggle("active", state.section === "gaokao");
     const mobToggle = document.getElementById("mobileSectionToggle");
     if (mobToggle) {
-      mobToggle.textContent = state.section === "study" ? "刷题" : state.section === "quiz" ? "高考" : "学习";
+      mobToggle.textContent = "切换";
     }
     const readyLbl = document.getElementById("readyOnlyLabel");
     if (readyLbl) {
@@ -5023,7 +5515,7 @@
             <div class="desktop-only-tools">
               ${renderFontControlHtml()}
               <button id="desktopFilterBtn" class="btn btn-sm">⚙ 筛选与设置</button>
-              <button id="desktopSwitchSecBtn" class="btn btn-sm btn-primary">${isStudy ? "✍️ 去刷本章题" : isGaokao ? "📖 复习知识点" : "📖 复习知识点"}</button>
+              <button id="desktopSwitchSecBtn" class="btn btn-sm btn-primary" title="切换功能板块">⇄ 切换</button>
             </div>
           </div>
         </div>
@@ -5040,9 +5532,7 @@
     bindFontControlEvents();
 
     document.getElementById("desktopFilterBtn")?.addEventListener("click", () => setFilterPageOpen(true));
-    document.getElementById("desktopSwitchSecBtn")?.addEventListener("click", () => {
-      switchSection(isStudy ? "quiz" : "study");
-    });
+    document.getElementById("desktopSwitchSecBtn")?.addEventListener("click", openSectionSwitchModal);
     document.getElementById("clearTopTopicBtn")?.addEventListener("click", () => {
       if (isStudy) {
         state.noteTopicFilter = "全部专题";
@@ -8142,18 +8632,47 @@
     if (e.target.id === "imgLightbox") closeImageLightbox();
   });
 
-  // 返回主页面按钮
-  document.getElementById("sidebarHomeBtn")?.addEventListener("click", showHomePage);
-  document.getElementById("mobileHomeBtn")?.addEventListener("click", showHomePage);
+  // 板块切换弹窗控制
+  function openSectionSwitchModal() {
+    const modal = document.getElementById("sectionSwitchModal");
+    if (!modal) return;
+    modal.querySelectorAll("[data-modal-switch-sec]").forEach(btn => {
+      const sec = btn.dataset.modalSwitchSec;
+      const isCur = state.section === sec;
+      btn.classList.toggle("active", isCur);
+      const badge = btn.querySelector(`[data-sec-badge="${sec}"]`);
+      const arrow = btn.querySelector(`[data-sec-arrow="${sec}"]`);
+      if (badge) badge.style.display = isCur ? "inline-flex" : "none";
+      if (arrow) arrow.style.display = isCur ? "none" : "inline";
+    });
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+  }
+
+  function closeSectionSwitchModal() {
+    const modal = document.getElementById("sectionSwitchModal");
+    if (!modal) return;
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+  }
+
+  document.getElementById("closeSectionSwitchModal")?.addEventListener("click", closeSectionSwitchModal);
+  document.getElementById("sectionSwitchModal")?.addEventListener("click", e => {
+    if (e.target.id === "sectionSwitchModal") closeSectionSwitchModal();
+  });
+  document.querySelectorAll("[data-modal-switch-sec]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const targetSec = btn.dataset.modalSwitchSec;
+      closeSectionSwitchModal();
+      switchSection(targetSec);
+    });
+  });
 
   // 顶层板块切换按钮
   document.getElementById("secStudyBtn").addEventListener("click", () => switchSection("study"));
   document.getElementById("secQuizBtn").addEventListener("click", () => switchSection("quiz"));
   document.getElementById("secGaokaoBtn").addEventListener("click", () => switchSection("gaokao"));
-  document.getElementById("mobileSectionToggle").addEventListener("click", () => {
-    const nextSec = state.section === "study" ? "quiz" : state.section === "quiz" ? "gaokao" : "study";
-    switchSection(nextSec);
-  });
+  document.getElementById("mobileSectionToggle").addEventListener("click", openSectionSwitchModal);
 
   // 移动端抽屉、顶栏字号调节与筛选面板开关
   document.getElementById("openSidebarBtn").addEventListener("click", () => {
@@ -8262,6 +8781,10 @@
     }
     if (document.getElementById("imgLightbox")?.classList.contains("open")) {
       if (e.key === "Escape") closeImageLightbox();
+      return;
+    }
+    if (document.getElementById("sectionSwitchModal")?.classList.contains("open")) {
+      if (e.key === "Escape") closeSectionSwitchModal();
       return;
     }
     if (document.getElementById("formatModal").classList.contains("open")) {
