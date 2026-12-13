@@ -1699,6 +1699,9 @@
   }
   .toast.show { opacity: 1; transform: translateY(0); }
 
+  .geo-lines { display: flex; flex-direction: column; gap: 6px; }
+  .geo-line { display: block; }
+
   /* Font Size Scaling System (Study & Quiz) */
   .fz-control {
     display: inline-flex;
@@ -1767,22 +1770,421 @@
   }
   .sidebar-backdrop.open { display: block; }
 
-  .mobile-progress-line {
-    display: none;
-    height: 3px;
-    background: var(--surface-muted);
+  /* Sidebar Expandable Chapter Topics */
+  .chapter-group { margin-bottom: 4px; }
+  .chapter-group .chapter-item { margin-bottom: 0; }
+  .chapter-num-wrap { display: inline-flex; align-items: center; gap: 5px; }
+  .chapter-chevron {
+    font-size: 11px;
+    color: var(--ink-muted);
+    width: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.15s;
+  }
+  .chapter-group.is-expanded .chapter-chevron { color: var(--primary); }
+  .sidebar-topic-list {
+    margin: 4px 0 6px 12px;
+    padding: 4px 0 4px 10px;
+    border-left: 2px solid var(--primary-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .sidebar-topic-btn {
     width: 100%;
+    text-align: left;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ink-muted);
+    border-radius: 7px;
+    padding: 6px 8px;
+    font-size: 12.5px;
+    line-height: 1.4;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    transition: all 0.14s;
+  }
+  .sidebar-topic-btn:hover {
+    background: var(--surface-soft);
+    color: var(--ink);
+  }
+  .sidebar-topic-btn.active {
+    background: var(--primary-soft);
+    color: var(--primary-hover);
+    font-weight: 700;
+  }
+  .sidebar-topic-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .sidebar-topic-cnt {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-light);
+    background: var(--surface-muted);
+    padding: 0 6px;
+    border-radius: 999px;
     flex-shrink: 0;
   }
-  .mobile-progress-line-fill {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, var(--primary), var(--pass));
-    transition: width 0.25s ease;
+  .sidebar-topic-btn.active .sidebar-topic-cnt {
+    background: rgba(255,255,255,0.75);
+    color: var(--primary-hover);
+  }
+  .sidebar-topic-loading {
+    font-size: 12px;
+    color: var(--ink-muted);
+    padding: 4px 8px;
   }
 
-  .mobile-panel-close-bar {
+  /* Top Fixed HUD Bar: Progress + Single-Row Number Strip */
+  .top-hud-bar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 20px 8px;
+    flex-shrink: 0;
+    z-index: 18;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  }
+  .top-hud-bar.hidden { display: none; }
+  .top-hud-inner {
+    max-width: 980px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .top-hud-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 26px;
+  }
+  .top-hud-left {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-width: 0;
+    flex: 1;
+  }
+  .top-hud-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 280px;
+  }
+  .top-hud-progress-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+  .top-hud-progress-text strong { color: var(--primary-hover); }
+  .top-hud-pct {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--pass-soft);
+    color: var(--pass);
+  }
+  .top-hud-warn {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--warn-soft);
+    color: var(--warn);
+  }
+  .top-topic-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid var(--primary-soft);
+    background: var(--primary-tint);
+    color: var(--primary-hover);
+    border-radius: 999px;
+    padding: 2px 8px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    max-width: 220px;
+  }
+  .top-topic-pill span:first-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .top-topic-x { font-size: 10px; opacity: 0.7; }
+  .top-hud-right { flex-shrink: 0; }
+  .desktop-only-tools {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .top-progress-track {
+    height: 4px;
+    border-radius: 999px;
+    background: var(--surface-muted);
+    overflow: hidden;
+    width: 100%;
+  }
+  .top-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--pass));
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+  .top-nav-strip {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 5px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 2px 2px 3px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .top-nav-strip::-webkit-scrollbar { display: none; }
+  .top-nav-strip .nav-pill {
+    flex: 0 0 auto;
+    min-width: 30px;
+    height: 26px;
+    font-size: 11.5px;
+  }
+  .top-nav-empty {
+    font-size: 12px;
+    color: var(--ink-muted);
+    padding: 2px 0;
+  }
+
+  /* Independent Filter & Settings Overlay Page */
+  .filter-page-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    z-index: 55;
     display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .filter-page-overlay.open { display: flex; }
+  .filter-page-sheet {
+    background: var(--bg);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 680px;
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 24px 48px rgba(15, 23, 42, 0.24);
+  }
+  .filter-page-header {
+    background: var(--surface);
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .filter-page-header-text { min-width: 0; flex: 1; }
+  .filter-page-eyebrow {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .filter-page-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .filter-page-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .filter-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .filter-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .filter-section-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .filter-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .filter-stat-card {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 9px 8px;
+    text-align: center;
+  }
+  .filter-stat-val {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--primary);
+    line-height: 1.25;
+  }
+  .filter-stat-val.pass { color: var(--pass); }
+  .filter-stat-val.warn { color: var(--warn); }
+  .filter-stat-val.wrong { color: var(--wrong); }
+  .filter-stat-lbl {
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+  .filter-active-topic-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    background: var(--primary-tint);
+    border: 1px solid var(--primary-soft);
+    border-radius: 8px;
+    font-size: 12.5px;
+    color: var(--primary-hover);
+  }
+  .filter-hint-line {
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+  .filter-search-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .filter-pill-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .filter-pill-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--ink);
+    border-radius: 9px;
+    padding: 7px 11px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.14s;
+  }
+  .filter-pill-btn:hover { border-color: var(--primary); color: var(--primary); }
+  .filter-pill-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+  .filter-pill-count {
+    font-size: 11.5px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--surface-muted);
+    color: var(--ink-muted);
+  }
+  .filter-pill-btn.active .filter-pill-count {
+    background: rgba(255,255,255,0.22);
+    color: #fff;
+  }
+  .filter-option-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+  }
+  .filter-option-row:first-of-type { padding-top: 0; border-top: none; }
+  .filter-option-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+  .filter-fz-grid {
+    display: inline-flex;
+    background: var(--surface-muted);
+    padding: 3px;
+    border-radius: 8px;
+    gap: 2px;
+  }
+  .filter-fz-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-muted);
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .filter-fz-btn.active {
+    background: var(--surface);
+    color: var(--primary);
+    box-shadow: var(--shadow-sm);
+  }
+  .filter-nav-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    max-height: 220px;
+    overflow-y: auto;
+  }
+  .filter-page-footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
   }
 
   .mobile-bottom-bar {
@@ -1841,24 +2243,30 @@
     .mobile-topbar .fz-label {
       display: none;
     }
-    .mobile-progress-line { display: block; }
 
-    /* 默认折叠头部与工具栏，让知识点 / 题目占据绝大多数屏幕 */
-    #workspace:not(.mobile-panel-open) .header-card,
-    #workspace:not(.mobile-panel-open) .toolbar-card {
-      display: none;
+    .top-hud-bar {
+      padding: 6px 10px 6px;
     }
-    #workspace.mobile-panel-open .mobile-panel-close-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 12px;
-      background: var(--primary-tint);
-      border: 1px solid var(--primary-soft);
-      border-radius: 10px;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--primary-hover);
+    .top-hud-title { display: none; }
+    .desktop-only-tools { display: none; }
+    .top-hud-inner { gap: 5px; }
+    .top-hud-row { min-height: 22px; }
+    .top-topic-pill { max-width: 150px; }
+
+    /* 移动端筛选页：全屏独立新页面 */
+    .filter-page-overlay {
+      padding: 0;
+      background: var(--bg);
+    }
+    .filter-page-sheet {
+      max-width: none;
+      max-height: none;
+      height: 100%;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    .filter-page-header {
+      padding-top: max(12px, env(safe-area-inset-top));
     }
 
     .workspace-scroll {
@@ -2069,7 +2477,7 @@
         <button id="mobileSectionToggle" class="btn btn-primary mobile-icon-btn">刷题</button>
       </div>
     </div>
-    <div class="mobile-progress-line"><div id="mobileProgressFill" class="mobile-progress-line-fill"></div></div>
+    <div id="topHudBar" class="top-hud-bar hidden"></div>
 
     <div class="workspace-scroll">
       <div id="workspace" class="workspace-inner"></div>
@@ -2078,6 +2486,9 @@
     <div id="mobileBottomBar" class="mobile-bottom-bar hidden"></div>
   </main>
 </div>
+
+<!-- Independent Filter & Settings Page -->
+<div id="filterPageOverlay" class="filter-page-overlay" aria-hidden="true"></div>
 
 <!-- Format Specification Modal -->
 <div id="formatModal" class="modal-backdrop">
@@ -2251,7 +2662,8 @@
           ...m,
           noteFile: nm ? nm.file : `notes/${m.id}.js`,
           noteReady: !!nm,
-          noteCounts: nm ? nm.counts : null
+          noteCounts: nm ? nm.counts : null,
+          noteTopics: nm && Array.isArray(nm.topics) ? nm.topics : []
         };
       })
     : (Array.isArray(window.GEO_NOTES_MANIFEST)
@@ -2266,7 +2678,8 @@
             counts: null,
             noteFile: nm.file,
             noteReady: true,
-            noteCounts: nm.counts
+            noteCounts: nm.counts,
+            noteTopics: Array.isArray(nm.topics) ? nm.topics : []
           }))
         : []);
 
@@ -2281,6 +2694,7 @@
     searchQuery: "",
     moduleFilter: "全部",
     readyOnly: false,
+    expandedChapterId: null,
     // 当前章节
     currentChapterId: null,
     // 刷题板块状态
@@ -2304,7 +2718,7 @@
     noteSearchQuery: "",
     noteIndex: 0,
     noteMaskMode: false, // 遮罩关键词自测模式
-    mobilePanelOpen: false // 移动端筛选/进度/导航面板展开状态
+    filterPageOpen: false // 独立筛选设置页展开状态
   };
 
   state.section = state.store.lastSection || "study";
@@ -2355,22 +2769,6 @@
     });
   }
 
-  function setMobilePanelOpen(open) {
-    state.mobilePanelOpen = !!open;
-    const ws = document.getElementById("workspace");
-    if (ws) ws.classList.toggle("mobile-panel-open", state.mobilePanelOpen);
-    const btn = document.getElementById("mobileFilterToggle");
-    if (btn) {
-      btn.classList.toggle("btn-indigo", state.mobilePanelOpen);
-      btn.textContent = state.mobilePanelOpen ? "收起" : "筛选";
-    }
-  }
-
-  function updateMobileProgressLine(pct) {
-    const fill = document.getElementById("mobileProgressFill");
-    if (fill) fill.style.width = `${Math.max(0, Math.min(100, pct || 0))}%`;
-  }
-
   function hideMobileBottomBar() {
     const bar = document.getElementById("mobileBottomBar");
     if (bar) {
@@ -2391,12 +2789,21 @@
       .replace(/'/g, "&#39;");
   }
 
-  // 渲染包含 **加粗关键词** 的富文本，支持遮罩关键词自测点击揭晓
+  // 渲染包含 **加粗关键词** 与多行分点的富文本，支持遮罩关键词自测点击揭晓
   function formatRichText(str) {
-    const escaped = escapeHtml(str == null ? "" : str);
-    return escaped.replace(/\*\*([^*]+?)\*\*/g, (_, inner) => {
-      return `<span class="geo-em" tabindex="0" title="遮罩模式下点击揭晓">${inner}</span>`;
-    });
+    const raw = String(str == null ? "" : str).replace(/\*{4,}/g, "");
+    const renderInline = s => escapeHtml(s)
+      .replace(/\*\*([^*]+?)\*\*/g, (_, inner) =>
+        `<span class="geo-em" tabindex="0" title="遮罩模式下点击揭晓">${inner}</span>`
+      )
+      .replace(/\*{2,}/g, "");
+    if (raw.includes("\n")) {
+      const lines = raw.split("\n").map(l => l.trim()).filter(Boolean);
+      if (lines.length > 1) {
+        return `<div class="geo-lines">${lines.map(l => `<div class="geo-line">${renderInline(l)}</div>`).join("")}</div>`;
+      }
+    }
+    return renderInline(raw);
   }
 
   function stripRichText(str) {
@@ -2841,34 +3248,40 @@
     }
   }
 
-  async function selectChapter(chapterId) {
+  async function selectChapter(chapterId, options = {}) {
     const meta = getChapterMeta(chapterId);
     if (!meta) return;
 
+    const keepSidebarOpen = !!options.keepSidebarOpen;
+    const requestedTopic = typeof options.topic === "string" ? options.topic : null;
+
     state.currentChapterId = chapterId;
+    state.expandedChapterId = chapterId;
     state.store.lastChapterId = chapterId;
     saveStore();
 
     // 重置章节内过滤条件
-    state.topicFilter = "全部专题";
+    state.topicFilter = requestedTopic && state.section === "quiz" ? requestedTopic : "全部专题";
     state.typeTab = "all";
     state.shuffledOrder = null;
     state.currentIndex = 0;
     state.loadError = null;
     state.listAllExpanded = false;
 
-    state.noteTopicFilter = "全部专题";
+    state.noteTopicFilter = requestedTopic && state.section === "study" ? requestedTopic : "全部专题";
     state.noteTab = "all";
     state.noteSearchQuery = "";
     state.noteIndex = 0;
     state.notesLoadError = null;
-    setMobilePanelOpen(false);
+    setFilterPageOpen(false);
 
     const mobTitle = document.getElementById("mobileChapterTitle");
     if (mobTitle) mobTitle.textContent = `${meta.num} ${meta.title}`;
 
-    document.getElementById("sidebar").classList.remove("open");
-    document.getElementById("sidebarBackdrop")?.classList.remove("open");
+    if (!keepSidebarOpen) {
+      document.getElementById("sidebar").classList.remove("open");
+      document.getElementById("sidebarBackdrop")?.classList.remove("open");
+    }
 
     if (state.section === "study") {
       if (!meta.noteReady && !state.loadedNotes[meta.id]) {
@@ -2928,6 +3341,39 @@
       }
       renderSidebar();
       renderWorkspace();
+    }
+  }
+
+  function getChapterTopics(meta) {
+    if (!meta) return [];
+    if (state.section === "study") {
+      const notes = state.loadedNotes[meta.id];
+      if (notes) {
+        if (Array.isArray(notes.topics) && notes.topics.length) return notes.topics;
+        return [...new Set((notes.cards || []).map(c => c.topic).filter(Boolean))];
+      }
+      return Array.isArray(meta.noteTopics) ? meta.noteTopics : [];
+    } else {
+      const bank = state.loadedBanks[meta.id];
+      if (bank) {
+        if (Array.isArray(bank.topics) && bank.topics.length) return bank.topics;
+        return [...new Set((bank.questions || []).map(q => q.topic).filter(Boolean))];
+      }
+      return [];
+    }
+  }
+
+  function getChapterTopicItemCount(meta, topicName) {
+    if (state.section === "study") {
+      const notes = state.loadedNotes[meta.id];
+      if (!notes || !Array.isArray(notes.cards)) return null;
+      if (topicName === "全部专题") return notes.cards.length;
+      return notes.cards.filter(c => c.topic === topicName).length;
+    } else {
+      const bank = state.loadedBanks[meta.id];
+      if (!bank || !Array.isArray(bank.questions)) return null;
+      if (topicName === "全部专题") return bank.questions.length;
+      return bank.questions.filter(q => q.topic === topicName).length;
     }
   }
 
@@ -3003,7 +3449,716 @@
   }
 
   // =========================================================================
-  // 6. 渲染左侧章节目录
+  // 5.5 顶部进度与单行题号/卡号栏 + 独立筛选设置新页面
+  // =========================================================================
+  function hideTopHudBar() {
+    const hud = document.getElementById("topHudBar");
+    if (hud) {
+      hud.innerHTML = "";
+      hud.classList.add("hidden");
+    }
+  }
+
+  function hasActiveFilter() {
+    if (state.section === "study") {
+      return state.noteTab !== "all" || !!state.noteSearchQuery.trim() || state.noteViewMode !== "card" || state.noteMaskMode;
+    }
+    return state.typeTab !== "all" || !!state.shuffledOrder || state.viewMode !== "card";
+  }
+
+  function updateFilterButtonBadge() {
+    const active = hasActiveFilter();
+    const mobBtn = document.getElementById("mobileFilterToggle");
+    if (mobBtn) {
+      mobBtn.classList.toggle("btn-indigo", active || state.filterPageOpen);
+      mobBtn.textContent = active ? "筛选●" : "筛选";
+    }
+    const deskBtn = document.getElementById("desktopFilterBtn");
+    if (deskBtn) {
+      deskBtn.classList.toggle("btn-indigo", active || state.filterPageOpen);
+      deskBtn.textContent = active ? "⚙ 筛选与设置 ●" : "⚙ 筛选与设置";
+    }
+  }
+
+  function renderTopHudBar(cfg) {
+    const hud = document.getElementById("topHudBar");
+    if (!hud) return;
+    hud.classList.remove("hidden");
+
+    const isStudy = cfg.mode === "study";
+    const activeTopic = cfg.activeTopic && cfg.activeTopic !== "全部专题" ? cfg.activeTopic : "";
+    const shortTopic = activeTopic.length > 18 ? activeTopic.slice(0, 18) + "…" : activeTopic;
+    const items = cfg.items || [];
+
+    const navHtml = items.length > 0
+      ? items.map((item, idx) => {
+          let stCls = "";
+          let kindCls = "";
+          let starMark = "";
+          let titleTip = "";
+          if (isStudy) {
+            const st = getNoteStatus(item.id);
+            stCls = st ? `st-${st}` : "";
+            kindCls = item.kind === "template" ? "is-template"
+              : item.kind === "table_row" ? "is-table-row"
+              : item.kind === "callout" ? "is-callout" : "";
+            starMark = isNoteStarred(item.id) ? "★" : "";
+            titleTip = item.title || "";
+          } else {
+            const p = getQuestionProgress(item.id);
+            stCls = p ? `st-${p.status}` : "";
+            starMark = isStarred(item.id) ? "★" : "";
+            titleTip = item.keyPoint || item.topic || "";
+          }
+          const curCls = idx === cfg.currentIndex ? "current" : "";
+          return `<button class="nav-pill ${stCls} ${curCls} ${kindCls}" data-top-nav="${idx}" title="${escapeHtml(titleTip)}">${idx + 1}${starMark}</button>`;
+        }).join("")
+      : `<span class="top-nav-empty">当前筛选暂无内容</span>`;
+
+    hud.innerHTML = `
+      <div class="top-hud-inner">
+        <div class="top-hud-row">
+          <div class="top-hud-left">
+            <span class="top-hud-title">${escapeHtml(cfg.title)}</span>
+            <span class="top-hud-progress-text">
+              <strong>${cfg.doneLabel} ${cfg.doneCount}/${cfg.totalCount}</strong>
+              <span class="top-hud-pct">${cfg.pct}%</span>
+              ${cfg.reviewCount > 0 ? `<span class="top-hud-warn">待巩固 ${cfg.reviewCount}</span>` : ""}
+            </span>
+            ${activeTopic ? `
+              <button id="clearTopTopicBtn" class="top-topic-pill" title="点击清除专题筛选，查看全章">
+                <span>${escapeHtml(shortTopic)}</span>
+                <span class="top-topic-x">✕</span>
+              </button>
+            ` : ""}
+          </div>
+          <div class="top-hud-right">
+            <div class="desktop-only-tools">
+              ${renderFontControlHtml()}
+              <button id="desktopFilterBtn" class="btn btn-sm">⚙ 筛选与设置</button>
+              <button id="desktopSwitchSecBtn" class="btn btn-sm btn-primary">${isStudy ? "✍️ 去刷本章题" : "📖 复习知识点"}</button>
+            </div>
+          </div>
+        </div>
+        <div class="top-progress-track">
+          <div class="top-progress-fill" style="width:${Math.max(0, Math.min(100, cfg.pct || 0))}%"></div>
+        </div>
+        <div id="topNavStrip" class="top-nav-strip" role="navigation" aria-label="${isStudy ? "卡片号导航" : "题号导航"}">
+          ${navHtml}
+        </div>
+      </div>
+    `;
+
+    updateFilterButtonBadge();
+    bindFontControlEvents();
+
+    document.getElementById("desktopFilterBtn")?.addEventListener("click", () => setFilterPageOpen(true));
+    document.getElementById("desktopSwitchSecBtn")?.addEventListener("click", () => {
+      switchSection(isStudy ? "quiz" : "study");
+    });
+    document.getElementById("clearTopTopicBtn")?.addEventListener("click", () => {
+      if (isStudy) {
+        state.noteTopicFilter = "全部专题";
+        state.noteIndex = 0;
+        renderSidebar();
+        renderStudyWorkspace();
+      } else {
+        state.topicFilter = "全部专题";
+        state.currentIndex = 0;
+        renderSidebar();
+        renderQuizWorkspace();
+      }
+    });
+
+    hud.querySelectorAll("[data-top-nav]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.topNav);
+        if (isStudy) {
+          state.noteIndex = idx;
+          state.noteViewMode = "card";
+          renderStudyWorkspace();
+          document.querySelector(".workspace-scroll")?.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          if (state.viewMode === "card") {
+            state.currentIndex = idx;
+            renderQuizWorkspace();
+            document.querySelector(".workspace-scroll")?.scrollTo({ top: 0, behavior: "smooth" });
+          } else {
+            const targetQ = items[idx];
+            const el = targetQ && document.getElementById("qcard-" + targetQ.id);
+            if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }
+      });
+    });
+
+    scrollCurrentTopNavIntoView();
+  }
+
+  function scrollCurrentTopNavIntoView() {
+    const strip = document.getElementById("topNavStrip");
+    if (!strip) return;
+    const cur = strip.querySelector(".nav-pill.current");
+    if (!cur) return;
+    const targetLeft = cur.offsetLeft - (strip.clientWidth - cur.clientWidth) / 2;
+    strip.scrollLeft = Math.max(0, targetLeft);
+  }
+
+  function setFilterPageOpen(open) {
+    state.filterPageOpen = !!open;
+    const overlay = document.getElementById("filterPageOverlay");
+    if (!overlay) return;
+    if (state.filterPageOpen) {
+      renderFilterPage();
+      overlay.classList.add("open");
+      overlay.setAttribute("aria-hidden", "false");
+    } else {
+      overlay.classList.remove("open");
+      overlay.setAttribute("aria-hidden", "true");
+    }
+    updateFilterButtonBadge();
+  }
+
+  function renderFilterPage() {
+    const overlay = document.getElementById("filterPageOverlay");
+    if (!overlay) return;
+    const meta = getChapterMeta(state.currentChapterId);
+    const isStudy = state.section === "study";
+
+    if (!meta || (isStudy && !state.currentNotes) || (!isStudy && !state.currentBank)) {
+      overlay.innerHTML = `
+        <div class="filter-page-sheet">
+          <div class="filter-page-header">
+            <strong>筛选与设置</strong>
+            <button id="closeFilterPageBtn" class="btn btn-sm btn-primary">完成</button>
+          </div>
+          <div class="filter-page-body">
+            <div class="empty-card"><p>请先选择已就绪的章节。</p></div>
+          </div>
+        </div>`;
+      document.getElementById("closeFilterPageBtn")?.addEventListener("click", () => setFilterPageOpen(false));
+      return;
+    }
+
+    const fzIdx = state.store.fontScaleIdx ?? 1;
+    const fzPillsHtml = FONT_SCALE_LABELS.map((lbl, idx) =>
+      `<button class="filter-fz-btn ${fzIdx === idx ? "active" : ""}" data-fp-fz="${idx}">${lbl}</button>`
+    ).join("");
+
+    if (isStudy) {
+      const notes = state.currentNotes;
+      const allCards = notes.cards || [];
+      const totalCount = allCards.length;
+      const knowledgeCount = allCards.filter(c => !c.kind || c.kind === "knowledge").length;
+      const tableRowCount = allCards.filter(c => c.kind === "table_row").length;
+      const calloutCount = allCards.filter(c => c.kind === "callout").length;
+      const templateCount = allCards.filter(c => c.kind === "template").length;
+      const learnedCount = allCards.filter(c => getNoteStatus(c.id) === "learned").length;
+      const reviewCount = allCards.filter(c => getNoteStatus(c.id) === "review").length;
+      const unlearnedCount = allCards.filter(c => !getNoteStatus(c.id)).length;
+      const starredCount = allCards.filter(c => isNoteStarred(c.id)).length;
+      const learnedPct = totalCount > 0 ? Math.round((learnedCount / totalCount) * 100) : 0;
+      const filteredCards = getFilteredNoteCards();
+
+      const tabs = [
+        { key: "all", label: "全部微卡", count: totalCount },
+        { key: "knowledge", label: "核心要点", count: knowledgeCount },
+        ...(tableRowCount > 0 ? [{ key: "table_row", label: "表格拆解", count: tableRowCount }] : []),
+        ...(calloutCount > 0 ? [{ key: "callout", label: "模型与避坑", count: calloutCount }] : []),
+        ...(templateCount > 0 ? [{ key: "template", label: "黄金模板", count: templateCount }] : []),
+        { key: "unlearned", label: "未学", count: unlearnedCount },
+        { key: "review", label: "待巩固", count: reviewCount },
+        { key: "starred", label: "收藏夹", count: starredCount }
+      ];
+
+      overlay.innerHTML = `
+        <div class="filter-page-sheet" role="dialog" aria-modal="true" aria-label="知识点筛选与设置">
+          <div class="filter-page-header">
+            <div class="filter-page-header-text">
+              <div class="filter-page-eyebrow">${escapeHtml(notes.num || meta.num)} · 知识点学习</div>
+              <div class="filter-page-title">${escapeHtml(notes.title)}</div>
+            </div>
+            <button id="closeFilterPageBtn" class="btn btn-sm btn-primary">完成</button>
+          </div>
+
+          <div class="filter-page-body">
+            <!-- 进度概览 -->
+            <section class="filter-section">
+              <div class="filter-section-head">
+                <span class="filter-section-title">本章学习进度</span>
+                <button id="fpJumpQuizBtn" class="btn btn-sm btn-primary">✍️ 去刷本章题 →</button>
+              </div>
+              <div class="filter-stat-grid">
+                <div class="filter-stat-card">
+                  <div class="filter-stat-val pass">${learnedCount}/${totalCount}</div>
+                  <div class="filter-stat-lbl">已掌握 (${learnedPct}%)</div>
+                </div>
+                <div class="filter-stat-card">
+                  <div class="filter-stat-val warn">${reviewCount}</div>
+                  <div class="filter-stat-lbl">待巩固</div>
+                </div>
+                <div class="filter-stat-card">
+                  <div class="filter-stat-val">${starredCount}</div>
+                  <div class="filter-stat-lbl">收藏</div>
+                </div>
+              </div>
+              <div class="top-progress-track" style="margin-top:10px;height:6px;">
+                <div class="top-progress-fill" style="width:${learnedPct}%"></div>
+              </div>
+              ${state.noteTopicFilter !== "全部专题" ? `
+                <div class="filter-active-topic-row">
+                  <span>当前专题：<strong>${escapeHtml(state.noteTopicFilter)}</strong></span>
+                  <button id="fpClearTopicBtn" class="btn btn-sm">查看全章</button>
+                </div>
+              ` : `<div class="filter-hint-line">提示：可在左侧目录点击章节，下方展开并切换具体专题。</div>`}
+            </section>
+
+            <!-- 关键词搜索 -->
+            <section class="filter-section">
+              <div class="filter-section-title">关键词搜索</div>
+              <div class="filter-search-row">
+                <input id="fpNoteSearchInput" class="search-input" type="text" value="${escapeHtml(state.noteSearchQuery)}" placeholder="搜索本章卡片标题或关键词..." />
+                ${state.noteSearchQuery ? `<button id="fpClearSearchBtn" class="btn btn-sm">清空</button>` : ""}
+              </div>
+            </section>
+
+            <!-- 卡片分类筛选 -->
+            <section class="filter-section">
+              <div class="filter-section-title">卡片分类与状态</div>
+              <div class="filter-pill-grid">
+                ${tabs.map(t => `
+                  <button class="filter-pill-btn ${state.noteTab === t.key ? "active" : ""}" data-fp-note-tab="${t.key}">
+                    <span>${t.label}</span>
+                    <span class="filter-pill-count">${t.count}</span>
+                  </button>
+                `).join("")}
+              </div>
+            </section>
+
+            <!-- 视图、自测与字号 -->
+            <section class="filter-section">
+              <div class="filter-section-title">显示与学习辅助</div>
+              <div class="filter-option-row">
+                <span class="filter-option-label">浏览模式</span>
+                <div class="mode-switch">
+                  <button class="mode-btn ${state.noteViewMode === "card" ? "active" : ""}" data-fp-note-mode="card">逐卡精学</button>
+                  <button class="mode-btn ${state.noteViewMode === "grid" ? "active" : ""}" data-fp-note-mode="grid">卡片总览</button>
+                </div>
+              </div>
+              <div class="filter-option-row">
+                <span class="filter-option-label">背诵自测</span>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <button id="fpToggleMaskBtn" class="btn btn-sm ${state.noteMaskMode ? "btn-primary" : "btn-indigo"}">
+                    ${state.noteMaskMode ? "👁 已开启遮罩" : "🙈 遮罩关键词自测"}
+                  </button>
+                  ${state.noteMaskMode ? `<button id="fpRevealAllMaskBtn" class="btn btn-sm">展开本卡全部</button>` : ""}
+                </div>
+              </div>
+              <div class="filter-option-row">
+                <span class="filter-option-label">正文字号</span>
+                <div class="filter-fz-grid">${fzPillsHtml}</div>
+              </div>
+            </section>
+
+            <!-- 全部卡片号快速跳转 -->
+            <section class="filter-section">
+              <div class="filter-section-head">
+                <span class="filter-section-title">全部卡片号速览（${filteredCards.length} 张）</span>
+                <span style="font-size:11.5px;color:var(--ink-muted);">点击直达对应卡片</span>
+              </div>
+              ${filteredCards.length > 0 ? `
+                <div class="filter-nav-grid">
+                  ${filteredCards.map((c, idx) => {
+                    const st = getNoteStatus(c.id);
+                    const stCls = st ? `st-${st}` : "";
+                    const curCls = state.noteViewMode === "card" && idx === state.noteIndex ? "current" : "";
+                    const kindCls = c.kind === "template" ? "is-template"
+                      : c.kind === "table_row" ? "is-table-row"
+                      : c.kind === "callout" ? "is-callout" : "";
+                    const starMark = isNoteStarred(c.id) ? "★" : "";
+                    return `<button class="nav-pill ${stCls} ${curCls} ${kindCls}" data-fp-note-nav="${idx}" title="${escapeHtml(c.title)}">${idx + 1}${starMark}</button>`;
+                  }).join("")}
+                </div>
+              ` : `<div style="font-size:13px;color:var(--ink-muted);padding:6px 0;">当前筛选条件下暂无卡片</div>`}
+            </section>
+
+            <!-- 数据与帮助 -->
+            <section class="filter-section">
+              <div class="filter-section-title">数据与工具</div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                <button id="fpExportNotesBtn" class="btn btn-sm">导出 JSON</button>
+                <button id="fpResetNotesBtn" class="btn btn-sm">重置本章记录</button>
+                <button id="fpFormatHelpBtn" class="btn btn-sm">格式说明</button>
+              </div>
+            </section>
+          </div>
+
+          <div class="filter-page-footer">
+            <button id="fpResetAllFiltersBtn" class="btn">重置筛选</button>
+            <button id="fpDoneBtn" class="btn btn-primary" style="flex:1;">查看 ${filteredCards.length} 张卡片</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("closeFilterPageBtn")?.addEventListener("click", () => setFilterPageOpen(false));
+      document.getElementById("fpDoneBtn")?.addEventListener("click", () => setFilterPageOpen(false));
+      document.getElementById("fpJumpQuizBtn")?.addEventListener("click", () => {
+        setFilterPageOpen(false);
+        switchSection("quiz");
+      });
+      document.getElementById("fpClearTopicBtn")?.addEventListener("click", () => {
+        state.noteTopicFilter = "全部专题";
+        state.noteIndex = 0;
+        renderSidebar();
+        renderStudyWorkspace();
+      });
+      document.getElementById("fpResetAllFiltersBtn")?.addEventListener("click", () => {
+        state.noteTopicFilter = "全部专题";
+        state.noteTab = "all";
+        state.noteSearchQuery = "";
+        state.noteViewMode = "card";
+        state.noteIndex = 0;
+        renderSidebar();
+        renderStudyWorkspace();
+      });
+
+      const fpSearch = document.getElementById("fpNoteSearchInput");
+      if (fpSearch) {
+        fpSearch.addEventListener("input", () => {
+          const pos = fpSearch.selectionStart;
+          state.noteSearchQuery = fpSearch.value;
+          state.noteIndex = 0;
+          renderStudyWorkspace();
+          const nextEl = document.getElementById("fpNoteSearchInput");
+          if (nextEl) {
+            nextEl.focus();
+            nextEl.setSelectionRange(pos, pos);
+          }
+        });
+      }
+      document.getElementById("fpClearSearchBtn")?.addEventListener("click", () => {
+        state.noteSearchQuery = "";
+        state.noteIndex = 0;
+        renderStudyWorkspace();
+      });
+
+      overlay.querySelectorAll("[data-fp-note-tab]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.noteTab = btn.dataset.fpNoteTab;
+          state.noteIndex = 0;
+          renderStudyWorkspace();
+        });
+      });
+      overlay.querySelectorAll("[data-fp-note-mode]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.noteViewMode = btn.dataset.fpNoteMode;
+          renderStudyWorkspace();
+        });
+      });
+      document.getElementById("fpToggleMaskBtn")?.addEventListener("click", () => {
+        state.noteMaskMode = !state.noteMaskMode;
+        renderStudyWorkspace();
+      });
+      document.getElementById("fpRevealAllMaskBtn")?.addEventListener("click", () => {
+        document.querySelectorAll(".note-card .geo-em").forEach(el => el.classList.add("revealed"));
+        setFilterPageOpen(false);
+      });
+      overlay.querySelectorAll("[data-fp-fz]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.store.fontScaleIdx = Number(btn.dataset.fpFz);
+          applyFontScale(false);
+          renderFilterPage();
+        });
+      });
+      overlay.querySelectorAll("[data-fp-note-nav]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.noteIndex = Number(btn.dataset.fpNoteNav);
+          state.noteViewMode = "card";
+          setFilterPageOpen(false);
+          renderStudyWorkspace();
+          document.querySelector(".workspace-scroll")?.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+      document.getElementById("fpExportNotesBtn")?.addEventListener("click", () => {
+        const cleanCopy = {
+          ...notes,
+          cards: notes.cards.map(({ _searchCache, ...rest }) => rest)
+        };
+        const blob = new Blob([JSON.stringify(cleanCopy, null, 2)], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `${notes.id}_${notes.title}_知识点卡片.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("已导出本章知识点卡片 JSON");
+      });
+      document.getElementById("fpResetNotesBtn")?.addEventListener("click", () => {
+        if (!confirm(`确定要清空「${notes.num} ${notes.title}」的全部知识点学习标记吗？`)) return;
+        for (const c of notes.cards) delete state.store.noteProgress[c.id];
+        saveStore();
+        renderSidebar();
+        renderStudyWorkspace();
+        showToast("已重置本章知识点学习记录");
+      });
+      document.getElementById("fpFormatHelpBtn")?.addEventListener("click", () => {
+        setFilterPageOpen(false);
+        openFormatModal();
+      });
+    } else {
+      const bank = state.currentBank;
+      const allQ = bank.questions;
+      const totalCount = allQ.length;
+      const masteredCount = allQ.filter(q => getQuestionProgress(q.id)?.status === "mastered").length;
+      const reviewCount = allQ.filter(q => {
+        const s = getQuestionProgress(q.id)?.status;
+        return s === "wrong" || s === "partial";
+      }).length;
+      const starredCount = allQ.filter(q => isStarred(q.id)).length;
+      const choiceCount = allQ.filter(q => q.type === "choice").length;
+      const blankCount = allQ.filter(q => q.type === "blank").length;
+      const shortCount = allQ.filter(q => q.type === "short").length;
+      const masteryPct = totalCount > 0 ? Math.round((masteredCount / totalCount) * 100) : 0;
+      const filteredQ = getFilteredQuestions();
+
+      const tabs = [
+        { key: "all", label: "全部题目", count: totalCount },
+        { key: "choice", label: "选择题", count: choiceCount },
+        { key: "blank", label: "填空题", count: blankCount },
+        { key: "short", label: "简答题", count: shortCount },
+        { key: "review", label: "待复习/错题", count: reviewCount },
+        { key: "starred", label: "收藏夹", count: starredCount }
+      ];
+
+      overlay.innerHTML = `
+        <div class="filter-page-sheet" role="dialog" aria-modal="true" aria-label="题库筛选与设置">
+          <div class="filter-page-header">
+            <div class="filter-page-header-text">
+              <div class="filter-page-eyebrow">${escapeHtml(bank.num || meta.num)} · 刷题过关</div>
+              <div class="filter-page-title">${escapeHtml(bank.title)}</div>
+            </div>
+            <button id="closeFilterPageBtn" class="btn btn-sm btn-primary">完成</button>
+          </div>
+
+          <div class="filter-page-body">
+            <!-- 进度概览 -->
+            <section class="filter-section">
+              <div class="filter-section-head">
+                <span class="filter-section-title">本章过关进度</span>
+                <button id="fpJumpStudyBtn" class="btn btn-sm btn-indigo">📖 复习本章知识点</button>
+              </div>
+              <div class="filter-stat-grid">
+                <div class="filter-stat-card">
+                  <div class="filter-stat-val pass">${masteredCount}/${totalCount}</div>
+                  <div class="filter-stat-lbl">已过关 (${masteryPct}%)</div>
+                </div>
+                <div class="filter-stat-card">
+                  <div class="filter-stat-val wrong">${reviewCount}</div>
+                  <div class="filter-stat-lbl">待巩固</div>
+                </div>
+                <div class="filter-stat-card">
+                  <div class="filter-stat-val">${starredCount}</div>
+                  <div class="filter-stat-lbl">收藏</div>
+                </div>
+              </div>
+              <div class="top-progress-track" style="margin-top:10px;height:6px;">
+                <div class="top-progress-fill" style="width:${masteryPct}%"></div>
+              </div>
+              ${state.topicFilter !== "全部专题" ? `
+                <div class="filter-active-topic-row">
+                  <span>当前专题：<strong>${escapeHtml(state.topicFilter)}</strong></span>
+                  <button id="fpClearQuizTopicBtn" class="btn btn-sm">查看全章</button>
+                </div>
+              ` : `<div class="filter-hint-line">提示：可在左侧目录点击章节，下方展开并切换具体专题。</div>`}
+            </section>
+
+            <!-- 题型与状态筛选 -->
+            <section class="filter-section">
+              <div class="filter-section-title">题型与掌握状态</div>
+              <div class="filter-pill-grid">
+                ${tabs.map(t => `
+                  <button class="filter-pill-btn ${state.typeTab === t.key ? "active" : ""}" data-fp-quiz-tab="${t.key}">
+                    <span>${t.label}</span>
+                    <span class="filter-pill-count">${t.count}</span>
+                  </button>
+                `).join("")}
+              </div>
+            </section>
+
+            <!-- 模式、顺序与字号 -->
+            <section class="filter-section">
+              <div class="filter-section-title">刷题模式与字号</div>
+              <div class="filter-option-row">
+                <span class="filter-option-label">刷题视图</span>
+                <div class="mode-switch">
+                  <button class="mode-btn ${state.viewMode === "card" ? "active" : ""}" data-fp-quiz-mode="card">逐题过关</button>
+                  <button class="mode-btn ${state.viewMode === "list" ? "active" : ""}" data-fp-quiz-mode="list">整章背诵</button>
+                </div>
+              </div>
+              <div class="filter-option-row">
+                <span class="filter-option-label">题目顺序</span>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <button id="fpShuffleBtn" class="btn btn-sm ${state.shuffledOrder ? "btn-indigo" : ""}">
+                    ${state.shuffledOrder ? "恢复顺序" : "随机打乱"}
+                  </button>
+                  ${state.viewMode === "list" ? `
+                    <button id="fpExpandAllBtn" class="btn btn-sm">${state.listAllExpanded ? "收起全部答案" : "展开全部答案"}</button>
+                  ` : ""}
+                </div>
+              </div>
+              <div class="filter-option-row">
+                <span class="filter-option-label">正文字号</span>
+                <div class="filter-fz-grid">${fzPillsHtml}</div>
+              </div>
+            </section>
+
+            <!-- 全部题号速览 -->
+            <section class="filter-section">
+              <div class="filter-section-head">
+                <span class="filter-section-title">全部题号速览（${filteredQ.length} 题）</span>
+                <span style="font-size:11.5px;color:var(--ink-muted);">点击直达对应题目</span>
+              </div>
+              ${filteredQ.length > 0 ? `
+                <div class="filter-nav-grid">
+                  ${filteredQ.map((q, idx) => {
+                    const p = getQuestionProgress(q.id);
+                    const stCls = p ? `st-${p.status}` : "";
+                    const curCls = state.viewMode === "card" && idx === state.currentIndex ? "current" : "";
+                    const starMark = isStarred(q.id) ? "★" : "";
+                    return `<button class="nav-pill ${stCls} ${curCls}" data-fp-quiz-nav="${idx}" title="${escapeHtml(q.keyPoint || q.topic)}">${idx + 1}${starMark}</button>`;
+                  }).join("")}
+                </div>
+              ` : `<div style="font-size:13px;color:var(--ink-muted);padding:6px 0;">当前筛选条件下暂无题目</div>`}
+            </section>
+
+            <!-- 数据与帮助 -->
+            <section class="filter-section">
+              <div class="filter-section-title">数据与工具</div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                <button id="fpExportQuizBtn" class="btn btn-sm">导出 JSON</button>
+                <button id="fpResetQuizBtn" class="btn btn-sm">重置本章进度</button>
+                <button id="fpFormatHelpBtn" class="btn btn-sm">格式说明</button>
+              </div>
+            </section>
+          </div>
+
+          <div class="filter-page-footer">
+            <button id="fpResetQuizFiltersBtn" class="btn">重置筛选</button>
+            <button id="fpDoneBtn" class="btn btn-primary" style="flex:1;">查看 ${filteredQ.length} 道题目</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("closeFilterPageBtn")?.addEventListener("click", () => setFilterPageOpen(false));
+      document.getElementById("fpDoneBtn")?.addEventListener("click", () => setFilterPageOpen(false));
+      document.getElementById("fpJumpStudyBtn")?.addEventListener("click", () => {
+        setFilterPageOpen(false);
+        switchSection("study");
+      });
+      document.getElementById("fpClearQuizTopicBtn")?.addEventListener("click", () => {
+        state.topicFilter = "全部专题";
+        state.currentIndex = 0;
+        renderSidebar();
+        renderQuizWorkspace();
+      });
+      document.getElementById("fpResetQuizFiltersBtn")?.addEventListener("click", () => {
+        state.topicFilter = "全部专题";
+        state.typeTab = "all";
+        state.shuffledOrder = null;
+        state.viewMode = "card";
+        state.currentIndex = 0;
+        renderSidebar();
+        renderQuizWorkspace();
+      });
+
+      overlay.querySelectorAll("[data-fp-quiz-tab]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.typeTab = btn.dataset.fpQuizTab;
+          state.currentIndex = 0;
+          renderQuizWorkspace();
+        });
+      });
+      overlay.querySelectorAll("[data-fp-quiz-mode]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.viewMode = btn.dataset.fpQuizMode;
+          renderQuizWorkspace();
+        });
+      });
+      document.getElementById("fpShuffleBtn")?.addEventListener("click", () => {
+        if (state.shuffledOrder) {
+          state.shuffledOrder = null;
+        } else {
+          const ids = bank.questions.map(q => q.id);
+          for (let i = ids.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [ids[i], ids[j]] = [ids[j], ids[i]];
+          }
+          state.shuffledOrder = ids;
+        }
+        state.currentIndex = 0;
+        renderQuizWorkspace();
+      });
+      document.getElementById("fpExpandAllBtn")?.addEventListener("click", () => {
+        state.listAllExpanded = !state.listAllExpanded;
+        renderQuizWorkspace();
+      });
+      overlay.querySelectorAll("[data-fp-fz]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.store.fontScaleIdx = Number(btn.dataset.fpFz);
+          applyFontScale(false);
+          renderFilterPage();
+        });
+      });
+      overlay.querySelectorAll("[data-fp-quiz-nav]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.fpQuizNav);
+          setFilterPageOpen(false);
+          if (state.viewMode === "card") {
+            state.currentIndex = idx;
+            renderQuizWorkspace();
+            document.querySelector(".workspace-scroll")?.scrollTo({ top: 0, behavior: "smooth" });
+          } else {
+            const targetQ = filteredQ[idx];
+            const el = targetQ && document.getElementById("qcard-" + targetQ.id);
+            if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
+      document.getElementById("fpExportQuizBtn")?.addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(bank, null, 2)], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `${bank.id}_${bank.title}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("已导出本章 JSON 题库");
+      });
+      document.getElementById("fpResetQuizBtn")?.addEventListener("click", () => {
+        if (!confirm(`确定要清空「${bank.num} ${bank.title}」的全部作答与过关记录吗？`)) return;
+        for (const q of bank.questions) {
+          delete state.store.progress[q.id];
+          delete state.revealedShort[q.id];
+        }
+        saveStore();
+        renderSidebar();
+        renderQuizWorkspace();
+        showToast("已重置本章刷题进度");
+      });
+      document.getElementById("fpFormatHelpBtn")?.addEventListener("click", () => {
+        setFilterPageOpen(false);
+        openFormatModal();
+      });
+    }
+
+    // 点击遮罩空白处（桌面端）关闭
+    overlay.onclick = e => {
+      if (e.target === overlay) setFilterPageOpen(false);
+    };
+  }
+
+  // =========================================================================
+  // 6. 渲染左侧章节目录（点击章节在下方展开该章所有专题）
   // =========================================================================
   function renderSidebar() {
     updateSectionButtons();
@@ -3053,12 +4208,14 @@
       groups.get(item.module).push(item);
     }
 
+    const activeTopic = isStudy ? state.noteTopicFilter : state.topicFilter;
     let html = "";
     for (const [modName, items] of groups.entries()) {
       html += `<div class="module-group-title">${escapeHtml(modName)}</div>`;
       for (const m of items) {
         const isReady = isStudy ? (m.noteReady || !!state.loadedNotes[m.id]) : (m.ready || !!state.loadedBanks[m.id]);
         const active = m.id === state.currentChapterId;
+        const expanded = m.id === state.expandedChapterId;
 
         let total = 0;
         let done = 0;
@@ -3082,29 +4239,98 @@
 
         const pct = total > 0 ? Math.round((done / total) * 100) : 0;
 
-        html += `
-          <button class="chapter-item ${active ? "active" : ""} ${isReady ? "" : "unready"}" data-id="${escapeHtml(m.id)}">
-            <div class="chapter-item-top">
-              <span class="chapter-num">${escapeHtml(m.num)}</span>
-              ${badgeHtml}
-            </div>
-            <div class="chapter-title-text">${escapeHtml(m.title)}</div>
-            ${isReady && total > 0 ? `
-              <div class="mini-progress-wrap">
-                <div class="mini-progress-track">
-                  <div class="mini-progress-fill" style="width:${pct}%"></div>
-                </div>
-                <span class="mini-progress-label">${done}/${total}</span>
+        let topicsHtml = "";
+        if (expanded && isReady) {
+          const chTopics = getChapterTopics(m);
+          const isLoadingThis = active && ((isStudy && state.loadingNotes) || (!isStudy && state.loadingChapter));
+          if (chTopics.length > 0) {
+            const allCount = getChapterTopicItemCount(m, "全部专题");
+            topicsHtml = `
+              <div class="sidebar-topic-list">
+                <button class="sidebar-topic-btn ${active && activeTopic === "全部专题" ? "active" : ""}" data-ch-id="${escapeHtml(m.id)}" data-topic-val="全部专题">
+                  <span class="sidebar-topic-name">全部专题</span>
+                  ${allCount != null ? `<span class="sidebar-topic-cnt">${allCount}</span>` : ""}
+                </button>
+                ${chTopics.map(t => {
+                  const cnt = getChapterTopicItemCount(m, t);
+                  const isAct = active && activeTopic === t;
+                  return `
+                    <button class="sidebar-topic-btn ${isAct ? "active" : ""}" data-ch-id="${escapeHtml(m.id)}" data-topic-val="${escapeHtml(t)}" title="${escapeHtml(t)}">
+                      <span class="sidebar-topic-name">${escapeHtml(t)}</span>
+                      ${cnt != null ? `<span class="sidebar-topic-cnt">${cnt}</span>` : ""}
+                    </button>
+                  `;
+                }).join("")}
               </div>
-            ` : ""}
-          </button>
+            `;
+          } else if (isLoadingThis) {
+            topicsHtml = `<div class="sidebar-topic-list"><div class="sidebar-topic-loading">正在展开专题…</div></div>`;
+          }
+        }
+
+        html += `
+          <div class="chapter-group ${expanded ? "is-expanded" : ""}">
+            <button class="chapter-item ${active ? "active" : ""} ${isReady ? "" : "unready"}" data-id="${escapeHtml(m.id)}">
+              <div class="chapter-item-top">
+                <span class="chapter-num-wrap">
+                  <span class="chapter-chevron">${expanded ? "▾" : "▸"}</span>
+                  <span class="chapter-num">${escapeHtml(m.num)}</span>
+                </span>
+                ${badgeHtml}
+              </div>
+              <div class="chapter-title-text">${escapeHtml(m.title)}</div>
+              ${isReady && total > 0 ? `
+                <div class="mini-progress-wrap">
+                  <div class="mini-progress-track">
+                    <div class="mini-progress-fill" style="width:${pct}%"></div>
+                  </div>
+                  <span class="mini-progress-label">${done}/${total}</span>
+                </div>
+              ` : ""}
+            </button>
+            ${topicsHtml}
+          </div>
         `;
       }
     }
 
     listEl.innerHTML = html;
     listEl.querySelectorAll(".chapter-item").forEach(btn => {
-      btn.addEventListener("click", () => selectChapter(btn.dataset.id));
+      btn.addEventListener("click", () => {
+        const chId = btn.dataset.id;
+        if (chId === state.currentChapterId) {
+          state.expandedChapterId = state.expandedChapterId === chId ? null : chId;
+          renderSidebar();
+        } else {
+          state.expandedChapterId = chId;
+          selectChapter(chId, { keepSidebarOpen: true });
+        }
+      });
+    });
+
+    listEl.querySelectorAll(".sidebar-topic-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const chId = btn.dataset.chId;
+        const tVal = btn.dataset.topicVal;
+        if (chId !== state.currentChapterId) {
+          selectChapter(chId, { topic: tVal, keepSidebarOpen: false });
+          return;
+        }
+        if (state.section === "study") {
+          state.noteTopicFilter = tVal;
+          state.noteIndex = 0;
+          renderSidebar();
+          renderStudyWorkspace();
+        } else {
+          state.topicFilter = tVal;
+          state.currentIndex = 0;
+          renderSidebar();
+          renderQuizWorkspace();
+        }
+        document.getElementById("sidebar").classList.remove("open");
+        document.getElementById("sidebarBackdrop")?.classList.remove("open");
+        document.querySelector(".workspace-scroll")?.scrollTo({ top: 0, behavior: "smooth" });
+      });
     });
   }
 
@@ -3127,16 +4353,22 @@
     const meta = getChapterMeta(state.currentChapterId);
 
     if (!meta) {
+      hideTopHudBar();
+      hideMobileBottomBar();
       ws.innerHTML = `<div class="empty-card"><h2>请从左侧选择章节</h2><p>系统将以单知识点卡片形式呈现本章精讲内容。</p></div>`;
       return;
     }
 
     if (state.loadingNotes) {
+      hideTopHudBar();
+      hideMobileBottomBar();
       ws.innerHTML = `<div class="empty-card"><h2>正在加载知识点卡片…</h2><p>${escapeHtml(meta.num)} ${escapeHtml(meta.title)}（${escapeHtml(meta.noteFile || "")}）</p></div>`;
       return;
     }
 
     if (state.notesLoadError) {
+      hideTopHudBar();
+      hideMobileBottomBar();
       ws.innerHTML = `
         <div class="empty-card">
           <h2>知识点卡片读取受阻</h2>
@@ -3152,6 +4384,8 @@
     }
 
     if (!state.currentNotes) {
+      hideTopHudBar();
+      hideMobileBottomBar();
       ws.innerHTML = `
         <div class="empty-card">
           <div style="margin-bottom:8px;"><span class="module-tag">${escapeHtml(meta.module)}</span></div>
@@ -3170,134 +4404,38 @@
     const notes = state.currentNotes;
     const allCards = notes.cards || [];
     const totalCount = allCards.length;
-    const knowledgeCount = allCards.filter(c => !c.kind || c.kind === "knowledge").length;
-    const tableRowCount = allCards.filter(c => c.kind === "table_row").length;
-    const calloutCount = allCards.filter(c => c.kind === "callout").length;
-    const templateCount = allCards.filter(c => c.kind === "template").length;
     const learnedCount = allCards.filter(c => getNoteStatus(c.id) === "learned").length;
     const reviewCount = allCards.filter(c => getNoteStatus(c.id) === "review").length;
-    const unlearnedCount = allCards.filter(c => !getNoteStatus(c.id)).length;
-    const starredCount = allCards.filter(c => isNoteStarred(c.id)).length;
     const learnedPct = totalCount > 0 ? Math.round((learnedCount / totalCount) * 100) : 0;
-
-    const topics = Array.isArray(notes.topics) && notes.topics.length
-      ? notes.topics
-      : [...new Set(allCards.map(c => c.topic).filter(Boolean))];
 
     const filteredCards = getFilteredNoteCards();
     if (state.noteIndex >= filteredCards.length) {
       state.noteIndex = Math.max(0, filteredCards.length - 1);
     }
 
-    updateMobileProgressLine(learnedPct);
-    let html = `
-      <div class="mobile-panel-close-bar">
-        <span>📖 ${escapeHtml(notes.num || meta.num)} · 已掌握 ${learnedCount}/${totalCount} (${learnedPct}%)</span>
-        <button id="closeMobilePanelBtn" class="btn btn-sm btn-primary">收起并返回卡片</button>
-      </div>
-      <!-- Study Header Card -->
-      <section class="header-card">
-        <div class="header-top">
-          <div style="min-width:0;flex:1;">
-            <div class="chapter-eyebrow">
-              <span class="module-tag">${escapeHtml(notes.module || meta.module)}</span>
-              <span class="source-tag" title="${escapeHtml(notes.source || meta.source)}">来源：${escapeHtml(notes.source || meta.source)}</span>
-            </div>
-            <h1 class="chapter-h1">${escapeHtml(notes.num || meta.num)} ${escapeHtml(notes.title)}</h1>
-            ${notes.subtitle ? `<p class="chapter-subtitle">${escapeHtml(notes.subtitle)}</p>` : ""}
-          </div>
-          <div class="header-right-col">
-            <div class="stats-box">
-              <div class="stat-item">
-                <div class="stat-num pass">${learnedCount}/${totalCount}</div>
-                <div class="stat-label">已掌握(${learnedPct}%)</div>
-              </div>
-              <div class="stat-item">
-                <div class="stat-num warn">${reviewCount}</div>
-                <div class="stat-label">待巩固</div>
-              </div>
-              <div class="stat-item">
-                <div class="stat-num">${starredCount}</div>
-                <div class="stat-label">收藏</div>
-              </div>
-            </div>
-            <button id="jumpToQuizBtn" class="btn btn-primary">✍️ 去刷本章题 →</button>
-          </div>
-        </div>
-        <div class="progress-bar-lg">
-          <div class="progress-bar-lg-fill" style="width:${learnedPct}%"></div>
-        </div>
-        ${topics.length > 0 ? `
-          <div class="topic-bar">
-            <span class="topic-label">专题筛选：</span>
-            <button class="chip-btn ${state.noteTopicFilter === "全部专题" ? "active" : ""}" data-note-topic="全部专题">全部专题</button>
-            ${topics.map(t => `<button class="chip-btn ${state.noteTopicFilter === t ? "active" : ""}" data-note-topic="${escapeHtml(t)}">${escapeHtml(t)}</button>`).join("")}
-          </div>
-        ` : ""}
-      </section>
+    renderTopHudBar({
+      mode: "study",
+      title: `${notes.num || meta.num} ${notes.title}`,
+      doneLabel: "已掌握",
+      doneCount: learnedCount,
+      totalCount,
+      reviewCount,
+      pct: learnedPct,
+      activeTopic: state.noteTopicFilter,
+      items: filteredCards,
+      currentIndex: state.noteViewMode === "card" ? state.noteIndex : -1
+    });
 
-      <!-- Study Toolbar Card -->
-      <section class="toolbar-card">
-        <div class="toolbar-row">
-          <div class="tab-group">
-            <button class="tab-btn ${state.noteTab === "all" ? "active" : ""}" data-note-tab="all">全部微卡 (${totalCount})</button>
-            <button class="tab-btn ${state.noteTab === "knowledge" ? "active" : ""}" data-note-tab="knowledge">核心要点 (${knowledgeCount})</button>
-            ${tableRowCount > 0 ? `<button class="tab-btn ${state.noteTab === "table_row" ? "active" : ""}" data-note-tab="table_row">表格拆解 (${tableRowCount})</button>` : ""}
-            ${calloutCount > 0 ? `<button class="tab-btn ${state.noteTab === "callout" ? "active" : ""}" data-note-tab="callout">模型与避坑 (${calloutCount})</button>` : ""}
-            ${templateCount > 0 ? `<button class="tab-btn ${state.noteTab === "template" ? "active" : ""}" data-note-tab="template">黄金模板 (${templateCount})</button>` : ""}
-            <button class="tab-btn ${state.noteTab === "unlearned" ? "active" : ""}" data-note-tab="unlearned">未学 (${unlearnedCount})</button>
-            <button class="tab-btn ${state.noteTab === "review" ? "active" : ""}" data-note-tab="review">待巩固 (${reviewCount})</button>
-            <button class="tab-btn ${state.noteTab === "starred" ? "active" : ""}" data-note-tab="starred">收藏夹 (${starredCount})</button>
-          </div>
-          <div class="mode-switch">
-            <button class="mode-btn ${state.noteViewMode === "card" ? "active" : ""}" data-note-mode="card">逐卡精学</button>
-            <button class="mode-btn ${state.noteViewMode === "grid" ? "active" : ""}" data-note-mode="grid">卡片总览</button>
-          </div>
-        </div>
-
-        <div class="toolbar-row">
-          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex:1;">
-            <div class="study-search-wrap">
-              <input id="noteSearchInput" class="study-search-input" type="text" value="${escapeHtml(state.noteSearchQuery)}" placeholder="搜索本章卡片标题或关键词..." />
-            </div>
-            <button id="toggleMaskBtn" class="btn btn-sm ${state.noteMaskMode ? "btn-primary" : "btn-indigo"}" title="隐藏加粗核心结论，点击逐个揭晓自测">
-              ${state.noteMaskMode ? "👁 退出遮罩自测" : "🙈 遮罩关键词自测"}
-            </button>
-            ${state.noteMaskMode && state.noteViewMode === "card" ? `
-              <button id="revealAllMaskBtn" class="btn btn-sm">展开本卡全部关键词</button>
-            ` : ""}
-          </div>
-          <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
-            ${renderFontControlHtml()}
-            <button id="exportNotesJsonBtn" class="btn btn-sm">导出 JSON</button>
-            <button id="resetNotesChapterBtn" class="btn btn-sm">重置本章记录</button>
-            <button id="studyFormatHelpBtn" class="btn btn-sm">格式说明</button>
-          </div>
-        </div>
-
-        ${filteredCards.length > 0 ? `
-          <div class="nav-strip">
-            ${filteredCards.map((c, idx) => {
-              const st = getNoteStatus(c.id);
-              const stCls = st ? `st-${st}` : "";
-              const curCls = state.noteViewMode === "card" && idx === state.noteIndex ? "current" : "";
-              const kindCls = c.kind === "template" ? "is-template"
-                : c.kind === "table_row" ? "is-table-row"
-                : c.kind === "callout" ? "is-callout" : "";
-              const starMark = isNoteStarred(c.id) ? "★" : "";
-              return `<button class="nav-pill ${stCls} ${curCls} ${kindCls}" data-note-nav="${idx}" title="${escapeHtml(c.title)}">${idx + 1}${starMark}</button>`;
-            }).join("")}
-          </div>
-        ` : ""}
-      </section>
-    `;
-
-    // 卡片呈现区
+    let html = "";
     if (filteredCards.length === 0) {
       html += `
         <div class="empty-card">
           <h2>当前筛选条件下暂无知识点卡片</h2>
-          <p>可以清空搜索词、切换标签或选择“全部专题”。</p>
+          <p>可以在右上角“筛选”切换分类或清空搜索词，或在左侧目录切换专题。</p>
+          <div style="margin-top:14px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+            <button id="emptyOpenStudyFilterBtn" class="btn btn-primary btn-sm">打开筛选设置</button>
+            <button id="emptyResetStudyFilterBtn" class="btn btn-sm">恢复显示全部卡片</button>
+          </div>
         </div>`;
     } else if (state.noteViewMode === "card") {
       const card = filteredCards[state.noteIndex];
@@ -3314,9 +4452,18 @@
     }
 
     ws.innerHTML = html;
-    ws.classList.toggle("mobile-panel-open", state.mobilePanelOpen);
     renderStudyMobileBottomBar(filteredCards);
     bindStudyWorkspaceEvents(filteredCards);
+    document.getElementById("emptyOpenStudyFilterBtn")?.addEventListener("click", () => setFilterPageOpen(true));
+    document.getElementById("emptyResetStudyFilterBtn")?.addEventListener("click", () => {
+      state.noteTopicFilter = "全部专题";
+      state.noteTab = "all";
+      state.noteSearchQuery = "";
+      state.noteIndex = 0;
+      renderSidebar();
+      renderStudyWorkspace();
+    });
+    if (state.filterPageOpen) renderFilterPage();
   }
 
   function renderStudyMobileBottomBar(filteredCards) {
@@ -3655,7 +4802,6 @@
     });
 
     document.getElementById("studyFormatHelpBtn")?.addEventListener("click", openFormatModal);
-    document.getElementById("closeMobilePanelBtn")?.addEventListener("click", () => setMobilePanelOpen(false));
     bindFontControlEvents();
 
     // 卡片索引导航
@@ -3663,7 +4809,6 @@
       btn.addEventListener("click", () => {
         state.noteIndex = Number(btn.dataset.noteNav);
         state.noteViewMode = "card";
-        setMobilePanelOpen(false);
         renderStudyWorkspace();
         document.querySelector(".workspace-scroll")?.scrollTo({ top: 0, behavior: "smooth" });
       });
@@ -3728,16 +4873,22 @@
     const meta = getChapterMeta(state.currentChapterId);
 
     if (!meta) {
+      hideTopHudBar();
+      hideMobileBottomBar();
       ws.innerHTML = `<div class="empty-card"><h2>请从左侧选择章节</h2><p>系统将加载对应章节的外附题库。</p></div>`;
       return;
     }
 
     if (state.loadingChapter) {
+      hideTopHudBar();
+      hideMobileBottomBar();
       ws.innerHTML = `<div class="empty-card"><h2>正在读取外附题库…</h2><p>${escapeHtml(meta.num)} ${escapeHtml(meta.title)}（${escapeHtml(meta.file)}）</p></div>`;
       return;
     }
 
     if (state.loadError) {
+      hideTopHudBar();
+      hideMobileBottomBar();
       ws.innerHTML = `
         <div class="empty-card">
           <h2>外附题库读取受阻</h2>
@@ -3753,6 +4904,8 @@
     }
 
     if (!state.currentBank) {
+      hideTopHudBar();
+      hideMobileBottomBar();
       ws.innerHTML = `
         <div class="empty-card">
           <div style="margin-bottom:8px;"><span class="module-tag">${escapeHtml(meta.module)}</span></div>
@@ -3778,118 +4931,36 @@
       const s = getQuestionProgress(q.id)?.status;
       return s === "wrong" || s === "partial";
     }).length;
-    const starredCount = allQ.filter(q => isStarred(q.id)).length;
-    const choiceCount = allQ.filter(q => q.type === "choice").length;
-    const blankCount = allQ.filter(q => q.type === "blank").length;
-    const shortCount = allQ.filter(q => q.type === "short").length;
     const masteryPct = totalCount > 0 ? Math.round((masteredCount / totalCount) * 100) : 0;
-
-    const topics = Array.isArray(bank.topics) && bank.topics.length
-      ? bank.topics
-      : [...new Set(allQ.map(q => q.topic).filter(Boolean))];
 
     const filteredQ = getFilteredQuestions();
     if (state.currentIndex >= filteredQ.length) {
       state.currentIndex = Math.max(0, filteredQ.length - 1);
     }
 
-    updateMobileProgressLine(masteryPct);
-    let html = `
-      <div class="mobile-panel-close-bar">
-        <span>✍️ ${escapeHtml(bank.num || meta.num)} · 已过关 ${masteredCount}/${totalCount} (${masteryPct}%)</span>
-        <button id="closeMobilePanelBtn" class="btn btn-sm btn-primary">收起并返回题目</button>
-      </div>
-      <!-- Header Card -->
-      <section class="header-card">
-        <div class="header-top">
-          <div style="min-width:0;flex:1;">
-            <div class="chapter-eyebrow">
-              <span class="module-tag">${escapeHtml(bank.module || meta.module)}</span>
-              <span class="source-tag" title="${escapeHtml(bank.source || meta.source)}">依据：${escapeHtml(bank.source || meta.source)}</span>
-            </div>
-            <h1 class="chapter-h1">${escapeHtml(bank.num || meta.num)} ${escapeHtml(bank.title)}</h1>
-          </div>
-          <div class="header-right-col">
-            <div class="stats-box">
-              <div class="stat-item">
-                <div class="stat-num pass">${masteredCount}/${totalCount}</div>
-                <div class="stat-label">已过关(${masteryPct}%)</div>
-              </div>
-              <div class="stat-item">
-                <div class="stat-num wrong">${reviewCount}</div>
-                <div class="stat-label">待巩固</div>
-              </div>
-              <div class="stat-item">
-                <div class="stat-num">${starredCount}</div>
-                <div class="stat-label">收藏</div>
-              </div>
-            </div>
-            <button id="jumpToStudyBtn" class="btn btn-indigo">📖 复习本章知识点</button>
-          </div>
-        </div>
-        <div class="progress-bar-lg">
-          <div class="progress-bar-lg-fill" style="width:${masteryPct}%"></div>
-        </div>
-        ${topics.length > 0 ? `
-          <div class="topic-bar">
-            <span class="topic-label">专题筛选：</span>
-            <button class="chip-btn ${state.topicFilter === "全部专题" ? "active" : ""}" data-topic="全部专题">全部专题</button>
-            ${topics.map(t => `<button class="chip-btn ${state.topicFilter === t ? "active" : ""}" data-topic="${escapeHtml(t)}">${escapeHtml(t)}</button>`).join("")}
-          </div>
-        ` : ""}
-      </section>
+    renderTopHudBar({
+      mode: "quiz",
+      title: `${bank.num || meta.num} ${bank.title}`,
+      doneLabel: "已过关",
+      doneCount: masteredCount,
+      totalCount,
+      reviewCount,
+      pct: masteryPct,
+      activeTopic: state.topicFilter,
+      items: filteredQ,
+      currentIndex: state.viewMode === "card" ? state.currentIndex : -1
+    });
 
-      <!-- Toolbar Card -->
-      <section class="toolbar-card">
-        <div class="toolbar-row">
-          <div class="tab-group">
-            <button class="tab-btn ${state.typeTab === "all" ? "active" : ""}" data-tab="all">全部 (${totalCount})</button>
-            <button class="tab-btn ${state.typeTab === "choice" ? "active" : ""}" data-tab="choice">选择题 (${choiceCount})</button>
-            <button class="tab-btn ${state.typeTab === "blank" ? "active" : ""}" data-tab="blank">填空题 (${blankCount})</button>
-            <button class="tab-btn ${state.typeTab === "short" ? "active" : ""}" data-tab="short">简答题 (${shortCount})</button>
-            <button class="tab-btn ${state.typeTab === "review" ? "active" : ""}" data-tab="review">待复习/错题 (${reviewCount})</button>
-            <button class="tab-btn ${state.typeTab === "starred" ? "active" : ""}" data-tab="starred">收藏夹 (${starredCount})</button>
-          </div>
-          <div class="mode-switch">
-            <button class="mode-btn ${state.viewMode === "card" ? "active" : ""}" data-mode="card">逐题过关</button>
-            <button class="mode-btn ${state.viewMode === "list" ? "active" : ""}" data-mode="list">整章背诵</button>
-          </div>
-        </div>
-
-        <div class="toolbar-row">
-          <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
-            <button id="shuffleBtn" class="btn btn-sm">${state.shuffledOrder ? "恢复顺序" : "随机打乱"}</button>
-            ${state.viewMode === "list" ? `
-              <button id="toggleExpandAllBtn" class="btn btn-sm">${state.listAllExpanded ? "收起全部答案" : "展开全部答案"}</button>
-            ` : ""}
-            <button id="exportJsonBtn" class="btn btn-sm">导出 JSON</button>
-            <button id="resetChapterBtn" class="btn btn-sm">重置本章进度</button>
-          </div>
-          <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
-            ${renderFontControlHtml()}
-            <button id="formatHelpBtn" class="btn btn-sm">格式说明</button>
-          </div>
-        </div>
-
-        ${filteredQ.length > 0 ? `
-          <div class="nav-strip">
-            ${filteredQ.map((q, idx) => {
-              const p = getQuestionProgress(q.id);
-              const stCls = p ? `st-${p.status}` : "";
-              const curCls = state.viewMode === "card" && idx === state.currentIndex ? "current" : "";
-              const starMark = isStarred(q.id) ? "★" : "";
-              return `<button class="nav-pill ${stCls} ${curCls}" data-nav-idx="${idx}" title="${escapeHtml(q.keyPoint || q.topic)}">${idx + 1}${starMark}</button>`;
-            }).join("")}
-          </div>
-        ` : ""}
-      </section>
-    `;
-
+    let html = "";
     if (filteredQ.length === 0) {
       html += `
         <div class="empty-card">
           <h2>当前筛选条件下暂无题目</h2>
-          <p>可以切换上方题型标签或选择“全部专题”。</p>
+          <p>可以在右上角“筛选”切换题型，或在左侧目录切换专题。</p>
+          <div style="margin-top:14px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+            <button id="emptyOpenFilterBtn" class="btn btn-primary btn-sm">打开筛选设置</button>
+            <button id="emptyResetQuizFilterBtn" class="btn btn-sm">恢复显示全部题目</button>
+          </div>
         </div>`;
     } else if (state.viewMode === "card") {
       const q = filteredQ[state.currentIndex];
@@ -3906,9 +4977,17 @@
     }
 
     ws.innerHTML = html;
-    ws.classList.toggle("mobile-panel-open", state.mobilePanelOpen);
     renderQuizMobileBottomBar(filteredQ);
     bindQuizWorkspaceEvents(filteredQ);
+    document.getElementById("emptyOpenFilterBtn")?.addEventListener("click", () => setFilterPageOpen(true));
+    document.getElementById("emptyResetQuizFilterBtn")?.addEventListener("click", () => {
+      state.topicFilter = "全部专题";
+      state.typeTab = "all";
+      state.currentIndex = 0;
+      renderSidebar();
+      renderQuizWorkspace();
+    });
+    if (state.filterPageOpen) renderFilterPage();
   }
 
   function renderQuizMobileBottomBar(filteredQ) {
@@ -3959,10 +5038,7 @@
       }
     });
     document.getElementById("mobNavJumpBtn")?.addEventListener("click", () => {
-      setMobilePanelOpen(!state.mobilePanelOpen);
-      if (state.mobilePanelOpen) {
-        document.querySelector(".workspace-scroll")?.scrollTo({ top: 0, behavior: "smooth" });
-      }
+      setFilterPageOpen(true);
     });
     document.getElementById("mobQuizMidBtn")?.addEventListener("click", () => {
       if (q.type === "choice") {
@@ -4311,13 +5387,11 @@
     });
 
     document.getElementById("formatHelpBtn")?.addEventListener("click", openFormatModal);
-    document.getElementById("closeMobilePanelBtn")?.addEventListener("click", () => setMobilePanelOpen(false));
     bindFontControlEvents();
 
     document.querySelectorAll("[data-nav-idx]").forEach(btn => {
       btn.addEventListener("click", () => {
         const idx = Number(btn.dataset.navIdx);
-        setMobilePanelOpen(false);
         if (state.viewMode === "card") {
           state.currentIndex = idx;
           renderQuizWorkspace();
@@ -4531,10 +5605,7 @@
   document.getElementById("mobFzDecBtn")?.addEventListener("click", () => changeFontScale(-1));
   document.getElementById("mobFzIncBtn")?.addEventListener("click", () => changeFontScale(1));
   document.getElementById("mobileFilterToggle")?.addEventListener("click", () => {
-    setMobilePanelOpen(!state.mobilePanelOpen);
-    if (state.mobilePanelOpen) {
-      document.querySelector(".workspace-scroll")?.scrollTo({ top: 0, behavior: "smooth" });
-    }
+    setFilterPageOpen(!state.filterPageOpen);
   });
 
   // 移动端左右滑动切卡 / 切题（忽略表格横向滚动与输入框）
@@ -4545,7 +5616,7 @@
     scrollEl.addEventListener("touchstart", e => {
       if (e.touches.length !== 1) return;
       const target = e.target;
-      if (target && target.closest("input, textarea, select, .note-table-wrap, .nav-strip")) {
+      if (target && target.closest("input, textarea, select, .note-table-wrap, .nav-strip, .top-nav-strip")) {
         tracking = false;
         return;
       }
@@ -4637,9 +5708,16 @@
   // 键盘快捷键（支持知识点学习与刷题双模式）
   document.addEventListener("keydown", e => {
     const activeTag = document.activeElement?.tagName;
-    if (activeTag === "INPUT" || activeTag === "TEXTAREA" || activeTag === "SELECT") return;
+    if (activeTag === "INPUT" || activeTag === "TEXTAREA" || activeTag === "SELECT") {
+      if (e.key === "Escape" && state.filterPageOpen) setFilterPageOpen(false);
+      return;
+    }
     if (document.getElementById("formatModal").classList.contains("open")) {
       if (e.key === "Escape") closeFormatModal();
+      return;
+    }
+    if (state.filterPageOpen) {
+      if (e.key === "Escape") setFilterPageOpen(false);
       return;
     }
 
@@ -4729,11 +5807,12 @@
 
     applyFontScale(true);
     updateSectionButtons();
-    renderSidebar();
     const preferredId = state.store.lastChapterId;
     const preferredMeta = getChapterMeta(preferredId);
     const firstReady = state.manifest.find(m => m.noteReady || m.ready) || state.manifest[0];
     const startId = preferredMeta ? preferredMeta.id : firstReady.id;
+    state.expandedChapterId = startId;
+    renderSidebar();
     selectChapter(startId);
   }
 
