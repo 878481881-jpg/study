@@ -2413,11 +2413,781 @@
     }
     .toast.show { transform: translate(-50%, 0); }
   }
+
+  /* =========================================================================
+     主页面 (Home Page) 样式
+     ========================================================================= */
+  .app-shell.is-hidden { display: none; }
+
+  .home-page {
+    min-height: 100vh;
+    background: radial-gradient(circle at 12% 8%, rgba(15, 118, 110, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 88% 12%, rgba(67, 56, 202, 0.07) 0%, transparent 42%),
+                var(--bg);
+    padding: 28px 20px 56px;
+    overflow-y: auto;
+  }
+  .home-page.is-hidden { display: none; }
+
+  .home-container {
+    max-width: 1040px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .home-hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 26px 28px;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+  }
+
+  .home-hero-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+  }
+
+  .home-logo {
+    width: 54px;
+    height: 54px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, var(--primary) 0%, #14B8A6 100%);
+    color: #fff;
+    font-size: 26px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 8px 18px rgba(15, 118, 110, 0.22);
+  }
+
+  .home-title {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+
+  .home-subtitle {
+    margin: 4px 0 0;
+    font-size: 13.5px;
+    color: var(--ink-muted);
+  }
+
+  .home-hero-stats {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .home-mini-stat {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 9px 14px;
+    text-align: center;
+    min-width: 96px;
+  }
+
+  .home-mini-stat-val {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1.2;
+  }
+
+  .home-mini-stat-val.indigo { color: var(--indigo); }
+  .home-mini-stat-val.pass { color: var(--pass); }
+
+  .home-mini-stat-lbl {
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+
+  .home-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .home-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .home-card-bar {
+    height: 6px;
+    background: linear-gradient(90deg, var(--primary) 0%, #14B8A6 100%);
+  }
+
+  .home-card.is-gaokao .home-card-bar {
+    background: linear-gradient(90deg, var(--indigo) 0%, #0284C7 100%);
+  }
+
+  .home-card-body {
+    padding: 22px 24px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    flex: 1;
+  }
+
+  .home-card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .home-card-eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--primary-soft);
+    padding: 3px 10px;
+    border-radius: 999px;
+    display: inline-block;
+    margin-bottom: 8px;
+  }
+
+  .home-card.is-gaokao .home-card-eyebrow {
+    color: var(--indigo);
+    background: var(--indigo-soft);
+  }
+
+  .home-card-title {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+
+  .home-card-desc {
+    margin: 6px 0 0;
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    line-height: 1.6;
+  }
+
+  .home-sub-entries {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .home-sub-btn {
+    text-align: left;
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 14px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: all 0.16s ease;
+  }
+
+  .home-sub-btn:hover {
+    border-color: var(--primary);
+    background: var(--primary-tint);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .home-sub-btn-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .home-sub-btn-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .home-sub-btn-meta {
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  .home-sub-progress {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11.5px;
+    color: var(--ink-muted);
+  }
+
+  .home-sub-progress-track {
+    flex: 1;
+    height: 5px;
+    border-radius: 999px;
+    background: var(--surface-muted);
+    overflow: hidden;
+  }
+
+  .home-sub-progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--primary), var(--pass));
+  }
+
+  .home-exam-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .home-exam-item {
+    width: 100%;
+    text-align: left;
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 15px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: all 0.16s ease;
+  }
+
+  .home-exam-item:hover {
+    border-color: var(--indigo);
+    background: var(--indigo-tint);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .home-exam-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .home-exam-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .home-exam-tags {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .home-exam-meta {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .home-card-actions {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .home-footer-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    padding: 4px 6px;
+  }
+
+  /* 侧边栏三板块切换 & 返回首页按钮 */
+  .section-switcher {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .section-btn {
+    padding: 7px 4px;
+    font-size: 12.5px;
+    gap: 3px;
+  }
+  .home-back-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--ink-muted);
+    border-radius: 7px;
+    padding: 4px 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.14s;
+    white-space: nowrap;
+  }
+  .home-back-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: var(--primary-tint);
+  }
+
+  /* 高考题侧边栏 省份 / 年份 筛选面板 */
+  .gk-filter-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .gk-filter-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .gk-filter-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    padding-top: 4px;
+    flex-shrink: 0;
+  }
+  .gk-filter-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    flex: 1;
+  }
+  .gk-mode-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    padding: 3px;
+    border-radius: 10px;
+    background: var(--surface-muted);
+    border: 1px solid var(--border);
+  }
+  .gk-mode-tab {
+    border: none;
+    background: transparent;
+    color: var(--ink-muted);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 6px 8px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-family: inherit;
+  }
+  .gk-mode-tab:hover {
+    color: var(--ink);
+  }
+  .gk-mode-tab.active {
+    background: var(--surface);
+    color: var(--indigo);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  }
+  .gk-select-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .gk-select {
+    width: 100%;
+    padding: 6px 8px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    outline: none;
+  }
+  .gk-select:focus {
+    border-color: var(--indigo);
+  }
+  .gk-chapter-mode-hint {
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    padding: 2px 4px 0;
+    line-height: 1.45;
+  }
+  .home-gk-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(79, 70, 229, 0.05), rgba(14, 165, 233, 0.04));
+    border: 1px solid rgba(79, 70, 229, 0.14);
+    margin: 4px 0 8px;
+  }
+  .home-gk-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .home-gk-metric {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    text-align: center;
+  }
+  .home-gk-metric-val {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--indigo);
+    line-height: 1.25;
+  }
+  .home-gk-metric-lbl {
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+  .home-gk-progress-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .home-gk-progress-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+  .home-gk-entry-wrap {
+    margin-top: 4px;
+  }
+  .home-gk-entry-btn {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 14.5px;
+    font-weight: 700;
+    border-radius: 10px;
+  }
+
+  /* =========================================================================
+     高考题检验：题组材料、离线图片、表格、多考点标签样式
+     ========================================================================= */
+  .gk-badge-prov {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--indigo-soft);
+    color: var(--indigo);
+  }
+  .gk-badge-year {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--sky-soft);
+    color: #0369A1;
+  }
+  .gk-badge-score {
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--surface-muted);
+    color: var(--ink-muted);
+  }
+
+  .gk-chapters-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 14px;
+    padding: 8px 10px;
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+  }
+  .gk-chapters-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    margin-right: 2px;
+  }
+  .gk-chapter-chip-wrap {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    border: 1px solid var(--primary-soft);
+    background: var(--primary-tint);
+    overflow: hidden;
+  }
+  .gk-chapter-chip-wrap.is-active {
+    background: var(--primary);
+    border-color: var(--primary);
+  }
+  .gk-chapter-chip {
+    border: none;
+    background: transparent;
+    color: var(--primary-hover);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 8px;
+    cursor: pointer;
+    line-height: 1.4;
+  }
+  .gk-chapter-chip-wrap.is-active .gk-chapter-chip {
+    color: #fff;
+  }
+  .gk-chapter-study-btn {
+    border: none;
+    border-left: 1px solid rgba(15, 118, 110, 0.2);
+    background: rgba(15, 118, 110, 0.08);
+    color: var(--primary-hover);
+    font-size: 11.5px;
+    padding: 3px 7px;
+    cursor: pointer;
+    line-height: 1.4;
+  }
+  .gk-chapter-study-btn:hover {
+    background: var(--primary);
+    color: #fff;
+  }
+  .gk-chapter-chip-wrap.is-active .gk-chapter-study-btn {
+    border-left-color: rgba(255,255,255,0.28);
+    color: #fff;
+    background: rgba(255,255,255,0.14);
+  }
+
+  .gk-group-box {
+    background: #FAF9F5;
+    border: 1px solid #DFDCD0;
+    border-left: 4px solid var(--indigo);
+    border-radius: 10px;
+    padding: 13px 16px;
+    margin-bottom: 16px;
+  }
+  .gk-group-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .gk-group-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--indigo);
+  }
+  .gk-group-toggle {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-muted);
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 11.5px;
+    cursor: pointer;
+  }
+  .gk-group-toggle:hover {
+    border-color: var(--indigo);
+    color: var(--indigo);
+  }
+  .gk-group-material {
+    font-size: calc(14.8px * var(--fz-scale));
+    line-height: 1.8;
+    color: var(--ink);
+    white-space: pre-line;
+  }
+  .gk-img-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .gk-figure {
+    margin: 0;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .gk-img {
+    max-width: 100%;
+    max-height: 360px;
+    width: auto;
+    height: auto;
+    border-radius: 6px;
+    cursor: zoom-in;
+    display: block;
+    object-fit: contain;
+  }
+  .gk-img-cap {
+    font-size: 12px;
+    color: var(--ink-muted);
+    text-align: center;
+    line-height: 1.45;
+  }
+  .gk-table-wrap {
+    margin-top: 12px;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fff;
+  }
+  .gk-table-cap {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink);
+    padding: 8px 12px;
+    background: var(--surface-soft);
+    border-bottom: 1px solid var(--border);
+  }
+  .gk-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: calc(13.5px * var(--fz-scale));
+    line-height: 1.65;
+  }
+  .gk-table th {
+    background: #EEF2FF;
+    color: var(--indigo);
+    font-weight: 700;
+    padding: 8px 10px;
+    text-align: left;
+    border-bottom: 1px solid #C7D2FE;
+    border-right: 1px solid #E0E7FF;
+  }
+  .gk-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid #F1EFE8;
+    vertical-align: top;
+  }
+  .gk-table th:last-child, .gk-table td:last-child { border-right: none; }
+  .gk-table tbody tr:last-child td { border-bottom: none; }
+
+  .gk-point-exp {
+    margin-top: 8px;
+    padding: 8px 11px;
+    background: #FFFFFF;
+    border: 1px dashed #CBD5E1;
+    border-radius: 7px;
+    font-size: calc(13.6px * var(--fz-scale));
+    line-height: 1.72;
+    color: #334155;
+    white-space: pre-line;
+  }
+  .gk-point-exp-tag {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--indigo);
+    background: var(--indigo-soft);
+    padding: 0 6px;
+    border-radius: 4px;
+    margin-right: 6px;
+  }
+
+  /* 高清图片放大灯箱 */
+  .img-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.88);
+    z-index: 95;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    gap: 12px;
+  }
+  .img-lightbox.open { display: flex; }
+  .img-lightbox-img {
+    max-width: 96vw;
+    max-height: 82vh;
+    border-radius: 10px;
+    background: #fff;
+    padding: 6px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    object-fit: contain;
+  }
+  .img-lightbox-cap {
+    color: #F8FAFC;
+    font-size: 13.5px;
+    text-align: center;
+    max-width: 820px;
+  }
+  .img-lightbox-close {
+    position: fixed;
+    top: max(14px, env(safe-area-inset-top));
+    right: 16px;
+    border: 1px solid rgba(255,255,255,0.35);
+    background: rgba(15, 23, 42, 0.72);
+    color: #fff;
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  @media (max-width: 900px) {
+    .home-page { padding: max(16px, env(safe-area-inset-top)) 12px 36px; }
+    .home-hero { padding: 18px 16px; border-radius: 14px; }
+    .home-title { font-size: 20px; }
+    .home-logo { width: 44px; height: 44px; font-size: 21px; border-radius: 12px; }
+    .home-hero-stats { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .home-mini-stat { min-width: 0; padding: 8px 6px; }
+    .home-grid { grid-template-columns: 1fr; gap: 14px; }
+    .home-card-body { padding: 16px 16px 18px; gap: 12px; }
+    .home-sub-entries { grid-template-columns: 1fr; }
+    .gk-group-box { padding: 11px 12px; margin-bottom: 12px; }
+    .gk-img-grid { grid-template-columns: 1fr; }
+    .gk-img { max-height: 300px; }
+  }
 </style>
 </head>
 <body>
 
-<div class="app-shell">
+<!-- Home Landing Page -->
+<div id="homePage" class="home-page"></div>
+
+<div id="appShell" class="app-shell is-hidden">
   <!-- Left Sidebar -->
   <aside id="sidebar" class="sidebar">
     <div class="sidebar-header">
@@ -2426,13 +3196,17 @@
           <span class="brand-badge">地</span>
           <span>高中地理学习与过关</span>
         </div>
-        <button id="closeSidebarBtn" class="sidebar-close-btn" title="收起目录">✕</button>
+        <div style="display:flex;align-items:center;gap:5px;">
+          <button id="sidebarHomeBtn" class="home-back-btn" title="返回主页面">🏠 首页</button>
+          <button id="closeSidebarBtn" class="sidebar-close-btn" title="收起目录">✕</button>
+        </div>
       </div>
 
-      <!-- 板块切换：知识点学习 / 刷题过关 -->
+      <!-- 板块切换：知识点 / 刷题 / 高考题 -->
       <div class="section-switcher" role="tablist" aria-label="功能板块切换">
-        <button id="secStudyBtn" class="section-btn" data-section="study">📖 知识点学习</button>
-        <button id="secQuizBtn" class="section-btn" data-section="quiz">✍️ 刷题过关</button>
+        <button id="secStudyBtn" class="section-btn" data-section="study">📖 知识点</button>
+        <button id="secQuizBtn" class="section-btn" data-section="quiz">✍️ 刷题</button>
+        <button id="secGaokaoBtn" class="section-btn" data-section="gaokao">🎯 高考题</button>
       </div>
 
       <div class="search-box">
@@ -2440,7 +3214,8 @@
         <button id="clearSearchBtn" class="search-clear" title="清除搜索">✕</button>
       </div>
       <div id="moduleChips" class="module-chips"></div>
-      <div class="ready-filter-row">
+      <div id="gkFilterPanel" class="gk-filter-panel" style="display:none;"></div>
+      <div id="readyFilterRow" class="ready-filter-row">
         <label class="ready-toggle">
           <input id="readyOnlyToggle" type="checkbox" />
           <span id="readyOnlyLabel">仅显示已就绪章节</span>
@@ -2451,11 +3226,7 @@
 
     <div id="chapterList" class="chapter-list"></div>
 
-    <div class="sidebar-footer">
-      <button id="importBtn" class="btn btn-primary" style="width:100%;">+ 导入题库 / 知识点 (.js / .json)</button>
-      <input id="fileInput" type="file" accept=".js,.json" multiple style="display:none;" />
-      <div class="drop-hint">支持直接拖拽题库或知识点卡片文件到页面加载</div>
-    </div>
+
   </aside>
 
   <!-- Mobile Sidebar Backdrop -->
@@ -2465,7 +3236,8 @@
   <main class="main">
     <div class="mobile-topbar">
       <div class="mobile-topbar-left">
-        <button id="openSidebarBtn" class="btn mobile-icon-btn" title="章节目录">☰</button>
+        <button id="mobileHomeBtn" class="btn mobile-icon-btn" title="返回主页面">🏠</button>
+        <button id="openSidebarBtn" class="btn mobile-icon-btn" title="目录">☰</button>
         <strong id="mobileChapterTitle" style="font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">高中地理学习与过关</strong>
       </div>
       <div class="mobile-topbar-right">
@@ -2498,7 +3270,7 @@
       <button id="closeFormatModal" class="btn btn-sm">关闭</button>
     </div>
     <div class="modal-body">
-      <p>本系统采用<strong>主程序与外附数据分离</strong>架构，直接双击 HTML（<code>file://</code> 本地协议）即可无跨域报错加载 <code>notes/</code>（知识点卡片）与 <code>banks/</code>（过关题库），也支持手动选择或拖拽 <code>.js</code> / <code>.json</code> 文件导入，系统会自动识别类型。</p>
+      <p>本系统采用<strong>主程序与外附数据分离</strong>架构，直接双击 HTML（<code>file://</code> 本地协议）即可无跨域报错加载 <code>notes/</code>（知识点卡片）、<code>banks/</code>（过关题库）与 <code>gaokao/</code>（高考真题）。</p>
 
       <p><strong>一、原子化微知识点卡片格式（<code>notes/ch01.js</code>，调用 <code>window.registerGeoNotes</code>）：</strong></p>
       <div class="code-block">window.registerGeoNotes({
@@ -2539,14 +3311,32 @@
     { id: "ch01-s01", type: "short", topic: "...", totalScore: 6, stem: "...", processChain: ["..."], points: [{ title: "...", content: "...", keywords: ["..."], score: 3 }], pitfall: "..." }
   ]
 });</div>
+
+      <p style="margin-top:14px;"><strong>三、高考真题卷格式（<code>gaokao/2026_hubei.js</code>，调用 <code>window.registerGeoGaokao</code>，图片采用内联 Base64 离线可读）：</strong></p>
+      <div class="code-block">window.registerGeoGaokao({
+  id: "2026_hubei",
+  year: 2026,
+  province: "湖北",
+  title: "2026年高考湖北卷地理真题",
+  groups: [
+    { id: "g1", label: "选择题组 1（第 1～3 题）", material: "材料文本...", images: [{ caption: "图注", dataUri: "data:image/jpeg;base64,..." }] }
+  ],
+  questions: [
+    { id: "gk_2026_hubei_01", num: 1, groupId: "g1", type: "choice", score: 3, chapters: [{ id: "ch12", title: "第12章 植被与土壤" }], stem: "...", options: ["A","B","C","D"], answer: "C", explanation: "..." }
+  ]
+});</div>
     </div>
   </div>
 </div>
 
-<!-- Drag Drop Overlay -->
-<div id="dragOverlay" class="drag-overlay">
-  <div class="drag-overlay-box">松开鼠标即可导入外附题库或知识点卡片 (.js / .json)</div>
+<!-- High-Res Image Lightbox -->
+<div id="imgLightbox" class="img-lightbox" aria-hidden="true">
+  <button id="closeLightboxBtn" class="img-lightbox-close">✕ 关闭预览</button>
+  <img id="lightboxImg" class="img-lightbox-img" src="" alt="" />
+  <div id="lightboxCap" class="img-lightbox-cap"></div>
 </div>
+
+
 
 <!-- Toast -->
 <div id="toast" class="toast"></div>
@@ -2558,9 +3348,11 @@
 (function () {
   const pendingBankResolvers = {};
   const pendingNotesResolvers = {};
+  const pendingGaokaoResolvers = {};
 
   window.__GEO_BANKS_CACHE__ = window.__GEO_BANKS_CACHE__ || {};
   window.__GEO_NOTES_CACHE__ = window.__GEO_NOTES_CACHE__ || {};
+  window.__GEO_GAOKAO_CACHE__ = window.__GEO_GAOKAO_CACHE__ || {};
 
   window.registerGeoBank = function (bankData) {
     if (!bankData || !bankData.id) return;
@@ -2587,12 +3379,26 @@
   window.__registerPendingNotesResolver__ = function (id, resolve, reject) {
     pendingNotesResolvers[id] = { resolve, reject };
   };
+
+  window.registerGeoGaokao = function (examData) {
+    if (!examData || !examData.id) return;
+    window.__GEO_GAOKAO_CACHE__[examData.id] = examData;
+    if (pendingGaokaoResolvers[examData.id]) {
+      pendingGaokaoResolvers[examData.id].resolve(examData);
+      delete pendingGaokaoResolvers[examData.id];
+    }
+  };
+
+  window.__registerPendingGaokaoResolver__ = function (id, resolve, reject) {
+    pendingGaokaoResolvers[id] = { resolve, reject };
+  };
 })();
 </script>
 
-<!-- 读取章节题库与知识点卡片目录索引 -->
+<!-- 读取章节题库、知识点卡片与高考真题目录索引 -->
 <script src="banks/manifest.js"></script>
 <script src="notes/manifest.js"></script>
+<script src="gaokao/manifest.js"></script>
 
 <script>
 (function () {
@@ -2605,13 +3411,16 @@
   const FONT_SCALE_LABELS = ["小", "标准", "中大", "大", "特大"];
 
   const defaultStore = {
-    lastSection: "study", // "study" | "quiz"
+    lastSection: "study", // "study" | "quiz" | "gaokao"
     lastChapterId: "ch01",
+    lastGaokaoId: "2026_hubei",
     fontScaleIdx: 1,      // 0..4 对应 FONT_SCALES
     progress: {},         // quiz: { [qId]: { status, userAnswer, ... } }
     starred: {},          // quiz: { [qId]: true }
     noteProgress: {},     // study: { [cardId]: "learned" | "review" }
-    noteStarred: {}       // study: { [cardId]: true }
+    noteStarred: {},      // study: { [cardId]: true }
+    gaokaoProgress: {},   // gaokao: { [qId]: { status, userAnswer, draft, checkedPoints } }
+    gaokaoStarred: {}     // gaokao: { [qId]: true }
   };
 
   function structuredCloneCompat(obj) {
@@ -2625,14 +3434,18 @@
       const parsed = JSON.parse(raw);
       const fIdx = Number.isInteger(parsed.fontScaleIdx) && parsed.fontScaleIdx >= 0 && parsed.fontScaleIdx < FONT_SCALES.length
         ? parsed.fontScaleIdx : 1;
+      const validSec = ["study", "quiz", "gaokao"].includes(parsed.lastSection) ? parsed.lastSection : "study";
       return {
-        lastSection: parsed.lastSection === "quiz" ? "quiz" : "study",
+        lastSection: validSec,
         lastChapterId: parsed.lastChapterId || "ch01",
+        lastGaokaoId: parsed.lastGaokaoId || "2026_hubei",
         fontScaleIdx: fIdx,
         progress: parsed.progress || {},
         starred: parsed.starred || {},
         noteProgress: parsed.noteProgress || {},
-        noteStarred: parsed.noteStarred || {}
+        noteStarred: parsed.noteStarred || {},
+        gaokaoProgress: parsed.gaokaoProgress || {},
+        gaokaoStarred: parsed.gaokaoStarred || {}
       };
     } catch (e) {
       return structuredCloneCompat(defaultStore);
@@ -2683,12 +3496,19 @@
           }))
         : []);
 
+  const initialGaokaoManifest = Array.isArray(window.GEO_GAOKAO_MANIFEST)
+    ? window.GEO_GAOKAO_MANIFEST.map(g => ({ ...g }))
+    : [];
+
   const state = {
+    view: "home", // "home" (主页面) | "app" (工作区)
     manifest: initialManifest,
+    gaokaoManifest: initialGaokaoManifest,
     loadedBanks: window.__GEO_BANKS_CACHE__ || {},
     loadedNotes: window.__GEO_NOTES_CACHE__ || {},
+    loadedGaokao: window.__GEO_GAOKAO_CACHE__ || {},
     store: loadStore(),
-    // 顶层板块："study" (知识点学习) | "quiz" (刷题过关)
+    // 顶层板块："study" (知识点学习) | "quiz" (刷题过关) | "gaokao" (高考题检验)
     section: "study",
     // 侧边栏筛选
     searchQuery: "",
@@ -2718,6 +3538,28 @@
     noteSearchQuery: "",
     noteIndex: 0,
     noteMaskMode: false, // 遮罩关键词自测模式
+    // 高考题检验板块状态
+    gkBrowseMode: "paper", // "paper" | "chapter"
+    currentGaokaoChapterId: null,
+    gkLoadingProgress: "",
+    gkChapterCounts: {},
+    _gkLoadSeq: 0,
+    gkProvinceFilter: "全部省份",
+    gkYearFilter: "全部年份",
+    gkSearchQuery: "",
+    expandedGaokaoId: null,
+    currentGaokaoId: null,
+    currentGaokao: null,
+    loadingGaokao: false,
+    gaokaoLoadError: null,
+    gkChapterFilter: "全部考点", // "全部考点" 或 章节id（如 "ch12"）
+    gkTypeTab: "all",           // "all" | "choice" | "short" | "review" | "starred"
+    gkViewMode: "card",         // "card" | "list"
+    gkListAllExpanded: false,
+    gkShuffledOrder: null,
+    gkIndex: 0,
+    gkRevealedShort: {},
+    gkCollapsedGroups: {},
     filterPageOpen: false // 独立筛选设置页展开状态
   };
 
@@ -2920,6 +3762,183 @@
     return notes.cards.reduce((acc, c) => acc + (getNoteStatus(c.id) === "learned" ? 1 : 0), 0);
   }
 
+  function getGaokaoProgress(qId) {
+    return state.store.gaokaoProgress[qId] || null;
+  }
+
+  function isGaokaoStarred(qId) {
+    return !!state.store.gaokaoStarred[qId];
+  }
+
+  function getGaokaoMeta(id) {
+    return state.gaokaoManifest.find(g => g.id === id) || null;
+  }
+
+  function getGaokaoCounts(meta) {
+    const exam = state.loadedGaokao[meta.id];
+    if (exam && Array.isArray(exam.questions)) {
+      const choice = exam.questions.filter(q => q.type === "choice").length;
+      const short = exam.questions.filter(q => q.type === "short").length;
+      return { choice, short, groups: (exam.groups || []).length, total: exam.questions.length };
+    }
+    if (meta.counts) return meta.counts;
+    return { choice: 0, short: 0, groups: 0, total: 0 };
+  }
+
+  function getGaokaoMasteryCount(meta) {
+    const exam = state.loadedGaokao[meta.id];
+    if (!exam) {
+      const prefix = "gk_" + meta.id + "_";
+      let m = 0;
+      for (const [qId, prog] of Object.entries(state.store.gaokaoProgress)) {
+        if (qId.startsWith(prefix) && prog && prog.status === "mastered") m++;
+      }
+      return m;
+    }
+    return exam.questions.reduce((acc, q) => {
+      const p = getGaokaoProgress(q.id);
+      return acc + (p && p.status === "mastered" ? 1 : 0);
+    }, 0);
+  }
+
+  function getGaokaoChapters(meta) {
+    if (!meta) return [];
+    const exam = state.loadedGaokao[meta.id];
+    if (exam) {
+      if (Array.isArray(exam.chapters) && exam.chapters.length) return exam.chapters;
+      const map = new Map();
+      for (const q of exam.questions || []) {
+        for (const ch of q.chapters || []) {
+          if (ch && ch.id && !map.has(ch.id)) map.set(ch.id, ch);
+        }
+      }
+      return [...map.values()].sort((a, b) => a.id.localeCompare(b.id));
+    }
+    return Array.isArray(meta.chapters) ? meta.chapters : [];
+  }
+
+  function getGaokaoChapterQuestionCount(meta, chapterId) {
+    const exam = state.loadedGaokao[meta.id];
+    if (!exam || !Array.isArray(exam.questions)) return null;
+    if (chapterId === "全部考点") return exam.questions.length;
+    return exam.questions.filter(q => Array.isArray(q.chapters) && q.chapters.some(c => c.id === chapterId)).length;
+  }
+
+  function loadGaokaoExam(meta) {
+    if (!meta) return Promise.reject(new Error("试卷不存在"));
+    if (state.loadedGaokao[meta.id]) {
+      return Promise.resolve(state.loadedGaokao[meta.id]);
+    }
+    const filePath = meta.file || `gaokao/${meta.id}.js`;
+    return new Promise((resolve, reject) => {
+      let settled = false;
+      const timer = setTimeout(() => {
+        if (!settled) {
+          settled = true;
+          reject(new Error(`加载超时：未能读取 ${filePath}，请确认该文件位于 gaokao/ 目录下。`));
+        }
+      }, 8000);
+
+      window.__registerPendingGaokaoResolver__(
+        meta.id,
+        exam => {
+          if (!settled) {
+            settled = true;
+            clearTimeout(timer);
+            resolve(exam);
+          }
+        },
+        err => {
+          if (!settled) {
+            settled = true;
+            clearTimeout(timer);
+            reject(err);
+          }
+        }
+      );
+
+      const script = document.createElement("script");
+      script.src = filePath;
+      script.async = true;
+      script.onload = () => {
+        if (!settled && state.loadedGaokao[meta.id]) {
+          settled = true;
+          clearTimeout(timer);
+          resolve(state.loadedGaokao[meta.id]);
+        } else if (!settled) {
+          setTimeout(() => {
+            if (!settled) {
+              settled = true;
+              clearTimeout(timer);
+              reject(new Error(`${filePath} 中未检测到有效的 registerGeoGaokao({...}) 数据。`));
+            }
+          }, 50);
+        }
+      };
+      script.onerror = () => {
+        if (!settled) {
+          settled = true;
+          clearTimeout(timer);
+          reject(new Error(`无法加载高考真题文件：${filePath}，请检查文件是否完整。`));
+        }
+      };
+      document.head.appendChild(script);
+    });
+  }
+
+  function validateGaokao(exam) {
+    if (!exam || typeof exam !== "object") throw new Error("高考真题数据必须是对象格式");
+    if (!exam.id || !exam.title) throw new Error("高考真题缺少 id 或 title 字段");
+    if (!Array.isArray(exam.questions) || exam.questions.length === 0) throw new Error("高考真题 questions 数组不能为空");
+    return exam;
+  }
+
+  function ingestGaokaoObject(exam) {
+    validateGaokao(exam);
+    state.loadedGaokao[exam.id] = exam;
+    const counts = {
+      choice: exam.questions.filter(q => q.type === "choice").length,
+      short: exam.questions.filter(q => q.type === "short").length,
+      groups: Array.isArray(exam.groups) ? exam.groups.length : 0,
+      total: exam.questions.length
+    };
+    const chMap = new Map();
+    for (const q of exam.questions) {
+      for (const ch of q.chapters || []) {
+        if (ch && ch.id && !chMap.has(ch.id)) chMap.set(ch.id, ch);
+      }
+    }
+    const chapters = Array.isArray(exam.chapters) && exam.chapters.length
+      ? exam.chapters
+      : [...chMap.values()].sort((a, b) => a.id.localeCompare(b.id));
+    const existing = state.gaokaoManifest.find(g => g.id === exam.id);
+    if (existing) {
+      existing.ready = true;
+      existing.title = exam.title || existing.title;
+      existing.fullTitle = exam.fullTitle || existing.fullTitle;
+      existing.year = exam.year || existing.year;
+      existing.province = exam.province || existing.province;
+      existing.counts = counts;
+      existing.chapters = chapters;
+    } else {
+      state.gaokaoManifest.unshift({
+        id: exam.id,
+        year: exam.year || new Date().getFullYear(),
+        province: exam.province || "自定义",
+        title: exam.title,
+        fullTitle: exam.fullTitle || exam.title,
+        file: "(本地导入)",
+        source: exam.source || "用户本地导入文件",
+        totalScore: exam.totalScore || 100,
+        duration: exam.duration || "75分钟",
+        ready: true,
+        counts,
+        chapters
+      });
+    }
+    return exam;
+  }
+
   // =========================================================================
   // 4. 外部题库 & 知识点卡片动态加载与本地导入
   // =========================================================================
@@ -2933,7 +3952,7 @@
       const timer = setTimeout(() => {
         if (!settled) {
           settled = true;
-          reject(new Error(`加载超时：未能读取 ${chapterMeta.file}。请确认文件存在，或点击左下角直接导入本地文件。`));
+          reject(new Error(`加载超时：未能读取 ${chapterMeta.file}，请确认文件位于 banks/ 目录下。`));
         }
       }, 5000);
 
@@ -2977,7 +3996,7 @@
         if (!settled) {
           settled = true;
           clearTimeout(timer);
-          reject(new Error(`无法加载外部题库：${chapterMeta.file}（请检查路径或使用左下角导入）。`));
+          reject(new Error(`无法加载外部题库：${chapterMeta.file}，请检查文件是否完整。`));
         }
       };
       document.head.appendChild(script);
@@ -2995,7 +4014,7 @@
       const timer = setTimeout(() => {
         if (!settled) {
           settled = true;
-          reject(new Error(`加载超时：未能读取 ${noteFile}。请确认文件存在，或点击左下角直接导入本地知识点卡片文件。`));
+          reject(new Error(`加载超时：未能读取 ${noteFile}，请确认文件位于 notes/ 目录下。`));
         }
       }, 5000);
 
@@ -3039,7 +4058,7 @@
         if (!settled) {
           settled = true;
           clearTimeout(timer);
-          reject(new Error(`无法加载外部知识点文件：${noteFile}（请检查路径或使用左下角导入）。`));
+          reject(new Error(`无法加载外部知识点文件：${noteFile}，请检查文件是否完整。`));
         }
       };
       document.head.appendChild(script);
@@ -3157,31 +4176,36 @@
     let lastKind = null;
     let importedBanks = 0;
     let importedNotes = 0;
+    let importedGaokao = 0;
 
     for (const file of files) {
       try {
         const text = await file.text();
         let parsedBank = null;
         let parsedNotes = null;
+        let parsedGaokao = null;
 
         if (file.name.toLowerCase().endsWith(".json")) {
           const obj = JSON.parse(text);
           if (Array.isArray(obj.cards)) parsedNotes = obj;
+          else if (Array.isArray(obj.groups) && Array.isArray(obj.questions)) parsedGaokao = obj;
           else if (Array.isArray(obj.questions)) parsedBank = obj;
-          else throw new Error("JSON 未包含 cards（知识点）或 questions（题库）数组");
+          else throw new Error("JSON 未包含 cards（知识点）、questions（题库）或 groups+questions（高考真题）");
         } else {
-          const runner = new Function("registerGeoBank", "registerGeoNotes", "window", text);
+          const runner = new Function("registerGeoBank", "registerGeoNotes", "registerGeoGaokao", "window", text);
           const localWindow = {
             registerGeoBank: data => { parsedBank = data; },
-            registerGeoNotes: data => { parsedNotes = data; }
+            registerGeoNotes: data => { parsedNotes = data; },
+            registerGeoGaokao: data => { parsedGaokao = data; }
           };
           runner(
             data => { parsedBank = data; },
             data => { parsedNotes = data; },
+            data => { parsedGaokao = data; },
             localWindow
           );
-          if (!parsedBank && !parsedNotes) {
-            throw new Error("未检测到 registerGeoBank({...}) 或 registerGeoNotes({...}) 调用");
+          if (!parsedBank && !parsedNotes && !parsedGaokao) {
+            throw new Error("未检测到 registerGeoBank、registerGeoNotes 或 registerGeoGaokao 调用");
           }
         }
 
@@ -3197,55 +4221,507 @@
           lastKind = "quiz";
           importedBanks++;
         }
+        if (parsedGaokao) {
+          const g = ingestGaokaoObject(parsedGaokao);
+          lastLoadedId = g.id;
+          lastKind = "gaokao";
+          importedGaokao++;
+        }
       } catch (err) {
         alert(`导入文件「${file.name}」失败：\n${err.message}`);
       }
     }
 
-    if ((importedBanks > 0 || importedNotes > 0) && lastLoadedId) {
+    if ((importedBanks > 0 || importedNotes > 0 || importedGaokao > 0) && lastLoadedId) {
       if (lastKind) {
         state.section = lastKind;
         state.store.lastSection = lastKind;
         saveStore();
       }
+      state.view = "app";
+      document.getElementById("homePage").classList.add("is-hidden");
+      document.getElementById("appShell").classList.remove("is-hidden");
       renderSidebar();
-      await selectChapter(lastLoadedId);
+      if (lastKind === "gaokao") {
+        await selectGaokao(lastLoadedId);
+      } else {
+        await selectChapter(lastLoadedId);
+      }
       const msgs = [];
       if (importedNotes > 0) msgs.push(`${importedNotes} 章知识点卡片`);
       if (importedBanks > 0) msgs.push(`${importedBanks} 章题库`);
+      if (importedGaokao > 0) msgs.push(`${importedGaokao} 套高考真题`);
       showToast(`成功导入 ${msgs.join("、")}`);
     }
   }
 
   // =========================================================================
-  // 5. 板块切换与章节选择
+  // 4.5 主页面（知识点过关 + 高考题检验）
   // =========================================================================
-  async function switchSection(newSection) {
-    if (newSection !== "study" && newSection !== "quiz") return;
-    if (state.section === newSection) return;
+  function showHomePage() {
+    state.view = "home";
+    setFilterPageOpen(false);
+    document.getElementById("sidebar").classList.remove("open");
+    document.getElementById("sidebarBackdrop")?.classList.remove("open");
+    document.getElementById("appShell").classList.add("is-hidden");
+    const hp = document.getElementById("homePage");
+    hp.classList.remove("is-hidden");
+    renderHomePage();
+  }
+
+  async function enterAppSection(newSection, targetId) {
+    state.view = "app";
+    document.getElementById("homePage").classList.add("is-hidden");
+    document.getElementById("appShell").classList.remove("is-hidden");
     state.section = newSection;
     state.store.lastSection = newSection;
     saveStore();
     updateSectionButtons();
-    renderSidebar();
-    if (state.currentChapterId) {
-      await selectChapter(state.currentChapterId, { preserveFilters: false });
+    if (newSection === "gaokao") {
+      if (state.gkBrowseMode === "chapter" && !targetId) {
+        const startCh = state.currentGaokaoChapterId || (state.manifest[0] && state.manifest[0].id);
+        renderSidebar();
+        if (startCh) await selectGaokaoChapter(startCh);
+        else renderWorkspace();
+      } else {
+        state.gkBrowseMode = "paper";
+        const startGk = targetId || state.currentGaokaoId || state.store.lastGaokaoId || (state.gaokaoManifest[0] && state.gaokaoManifest[0].id);
+        renderSidebar();
+        if (startGk) await selectGaokao(startGk);
+        else renderWorkspace();
+      }
     } else {
-      renderWorkspace();
+      const preferredId = targetId || state.currentChapterId || state.store.lastChapterId;
+      const preferredMeta = getChapterMeta(preferredId);
+      const firstReady = state.manifest.find(m => m.noteReady || m.ready) || state.manifest[0];
+      const startId = preferredMeta ? preferredMeta.id : (firstReady ? firstReady.id : null);
+      state.expandedChapterId = startId;
+      renderSidebar();
+      if (startId) await selectChapter(startId);
+      else renderWorkspace();
+    }
+  }
+
+  function renderHomePage() {
+    const hp = document.getElementById("homePage");
+    if (!hp) return;
+
+    let totalNotes = 0, learnedNotes = 0;
+    let totalQuiz = 0, masteredQuiz = 0;
+    for (const m of state.manifest) {
+      const nc = getChapterNoteCounts(m);
+      if (nc) totalNotes += nc.total || 0;
+      learnedNotes += getChapterNoteLearnedCount(m);
+      const qc = getChapterCounts(m);
+      if (qc) totalQuiz += qc.total || 0;
+      masteredQuiz += getChapterMasteryCount(m);
+    }
+    const notePct = totalNotes > 0 ? Math.round((learnedNotes / totalNotes) * 100) : 0;
+    const quizPct = totalQuiz > 0 ? Math.round((masteredQuiz / totalQuiz) * 100) : 0;
+
+    let totalGk = 0, masteredGk = 0;
+    const provinces = [...new Set(state.gaokaoManifest.map(g => g.province).filter(Boolean))];
+    const years = [...new Set(state.gaokaoManifest.map(g => g.year).filter(Boolean))].sort((a, b) => b - a);
+    for (const g of state.gaokaoManifest) {
+      const gc = getGaokaoCounts(g);
+      totalGk += gc.total || 0;
+      masteredGk += getGaokaoMasteryCount(g);
+    }
+    const gkPct = totalGk > 0 ? Math.round((masteredGk / totalGk) * 100) : 0;
+
+    const lastChMeta = getChapterMeta(state.store.lastChapterId) || state.manifest[0];
+    const lastChLabel = lastChMeta ? `${lastChMeta.num} ${lastChMeta.title}` : "第01章";
+
+    const yearRangeText = years.length > 1
+      ? `${years[years.length - 1]}–${years[0]}年`
+      : (years[0] ? `${years[0]}年` : "-");
+
+    hp.innerHTML = `
+      <div class="home-container">
+        <header class="home-hero">
+          <div class="home-hero-left">
+            <div class="home-logo">地</div>
+            <div>
+              <h1 class="home-title">高中地理基础知识过关与高考检验系统</h1>
+              <p class="home-subtitle">一轮夯实基础 · 二轮真题检验 · 全离线图文自测（支持手机与电脑）</p>
+            </div>
+          </div>
+          <div class="home-hero-stats">
+            <div class="home-mini-stat">
+              <div class="home-mini-stat-val">${learnedNotes}/${totalNotes}</div>
+              <div class="home-mini-stat-lbl">知识点微卡</div>
+            </div>
+            <div class="home-mini-stat">
+              <div class="home-mini-stat-val pass">${masteredQuiz}/${totalQuiz}</div>
+              <div class="home-mini-stat-lbl">基础过关题</div>
+            </div>
+            <div class="home-mini-stat">
+              <div class="home-mini-stat-val indigo">${masteredGk}/${totalGk}</div>
+              <div class="home-mini-stat-lbl">高考真题</div>
+            </div>
+          </div>
+        </header>
+
+        <div class="home-grid">
+          <!-- 模块一：知识点过关 -->
+          <section class="home-card">
+            <div class="home-card-bar"></div>
+            <div class="home-card-body">
+              <div class="home-card-head">
+                <div>
+                  <span class="home-card-eyebrow">模块一 · 夯实基础</span>
+                  <h2 class="home-card-title">📘 知识点过关</h2>
+                  <p class="home-card-desc">覆盖高中地理全部 ${state.manifest.length} 章，包含原子化单知识点卡片学习与配套选择题/填空题/简答题刷题过关。</p>
+                </div>
+              </div>
+
+              <div class="home-sub-entries">
+                <button class="home-sub-btn" id="homeGoStudyBtn">
+                  <div class="home-sub-btn-top">
+                    <span class="home-sub-btn-title">📖 知识点学习</span>
+                    <span class="status-pill study-ready">${totalNotes} 张卡</span>
+                  </div>
+                  <div class="home-sub-btn-meta">逐卡精学 · 表格精拆 · 遮罩关键词自测</div>
+                  <div class="home-sub-progress">
+                    <div class="home-sub-progress-track"><div class="home-sub-progress-fill" style="width:${notePct}%"></div></div>
+                    <span>${notePct}%</span>
+                  </div>
+                </button>
+
+                <button class="home-sub-btn" id="homeGoQuizBtn">
+                  <div class="home-sub-btn-top">
+                    <span class="home-sub-btn-title">✍️ 刷题过关</span>
+                    <span class="status-pill ready">${totalQuiz} 题</span>
+                  </div>
+                  <div class="home-sub-btn-meta">选择即时判分 · 填空核对 · 简答采分点自评</div>
+                  <div class="home-sub-progress">
+                    <div class="home-sub-progress-track"><div class="home-sub-progress-fill" style="width:${quizPct}%"></div></div>
+                    <span>${quizPct}%</span>
+                  </div>
+                </button>
+              </div>
+
+              <div class="home-card-actions">
+                <span style="font-size:12.5px;color:var(--ink-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:62%;">上次进度：${escapeHtml(lastChLabel)}</span>
+                <button class="btn btn-primary btn-sm" id="homeContinueKpgBtn">继续学习 →</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- 模块二：高考题检验 -->
+          <section class="home-card is-gaokao">
+            <div class="home-card-bar"></div>
+            <div class="home-card-body">
+              <div class="home-card-head">
+                <div>
+                  <span class="home-card-eyebrow">模块二 · 实战验收</span>
+                  <h2 class="home-card-title">🎯 高考题检验</h2>
+                  <p class="home-card-desc">支持<strong>按真题试卷</strong>与<strong>按章节考点（全卷汇总）</strong>双模式刷题，内置完整题组材料与离线高清图。</p>
+                </div>
+              </div>
+
+              <div class="home-gk-summary">
+                <div class="home-gk-metrics">
+                  <div class="home-gk-metric">
+                    <div class="home-gk-metric-val">${state.gaokaoManifest.length} 套</div>
+                    <div class="home-gk-metric-lbl">${provinces.length} 省区 · ${escapeHtml(yearRangeText)}</div>
+                  </div>
+                  <div class="home-gk-metric">
+                    <div class="home-gk-metric-val">${totalGk} 题</div>
+                    <div class="home-gk-metric-lbl">选择与非选择全收录</div>
+                  </div>
+                  <div class="home-gk-metric">
+                    <div class="home-gk-metric-val">${state.manifest.length} 章</div>
+                    <div class="home-gk-metric-lbl">按章节一键汇总真题</div>
+                  </div>
+                </div>
+
+                <div class="home-gk-progress-wrap">
+                  <div class="home-gk-progress-head">
+                    <span>真题过关总进度</span>
+                    <strong style="color:var(--indigo);">${masteredGk} / ${totalGk}（${gkPct}%）</strong>
+                  </div>
+                  <div class="home-sub-progress-track"><div class="home-sub-progress-fill" style="width:${gkPct}%;background:var(--indigo);"></div></div>
+                </div>
+
+                <div class="home-gk-entry-wrap">
+                  <button class="btn btn-indigo home-gk-entry-btn" id="homeGoGaokaoBtn">进入高考题检验 →</button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <footer class="home-footer-bar">
+          <span>所有学习进度与收藏均保存在本地浏览器，完全支持离线双击使用。</span>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            ${renderFontControlHtml()}
+          </div>
+        </footer>
+      </div>
+    `;
+
+    bindFontControlEvents();
+    document.getElementById("homeGoStudyBtn")?.addEventListener("click", () => enterAppSection("study"));
+    document.getElementById("homeGoQuizBtn")?.addEventListener("click", () => enterAppSection("quiz"));
+    document.getElementById("homeContinueKpgBtn")?.addEventListener("click", () => {
+      const sec = state.store.lastSection === "quiz" ? "quiz" : "study";
+      enterAppSection(sec, state.store.lastChapterId);
+    });
+    document.getElementById("homeGoGaokaoBtn")?.addEventListener("click", () => enterAppSection("gaokao"));
+  }
+
+  // =========================================================================
+  // 5. 板块切换与章节/试卷选择
+  // =========================================================================
+  async function switchSection(newSection) {
+    if (newSection !== "study" && newSection !== "quiz" && newSection !== "gaokao") return;
+    if (state.section === newSection && state.view === "app") return;
+    state.section = newSection;
+    state.store.lastSection = newSection;
+    saveStore();
+    updateSectionButtons();
+    if (newSection === "gaokao") {
+      renderSidebar();
+      if (state.gkBrowseMode === "chapter") {
+        const targetCh = state.currentGaokaoChapterId || (state.manifest[0] && state.manifest[0].id);
+        if (targetCh) await selectGaokaoChapter(targetCh);
+        else renderWorkspace();
+      } else {
+        const targetId = state.currentGaokaoId || state.store.lastGaokaoId || (state.gaokaoManifest[0] && state.gaokaoManifest[0].id);
+        if (targetId) await selectGaokao(targetId);
+        else renderWorkspace();
+      }
+    } else {
+      renderSidebar();
+      const chId = state.currentChapterId || state.store.lastChapterId || (state.manifest[0] && state.manifest[0].id);
+      if (chId) {
+        await selectChapter(chId, { preserveFilters: false });
+      } else {
+        renderWorkspace();
+      }
     }
   }
 
   function updateSectionButtons() {
-    document.getElementById("secStudyBtn").classList.toggle("active", state.section === "study");
-    document.getElementById("secQuizBtn").classList.toggle("active", state.section === "quiz");
+    document.getElementById("secStudyBtn")?.classList.toggle("active", state.section === "study");
+    document.getElementById("secQuizBtn")?.classList.toggle("active", state.section === "quiz");
+    document.getElementById("secGaokaoBtn")?.classList.toggle("active", state.section === "gaokao");
     const mobToggle = document.getElementById("mobileSectionToggle");
     if (mobToggle) {
-      mobToggle.textContent = state.section === "study" ? "刷题" : "学习";
+      mobToggle.textContent = state.section === "study" ? "刷题" : state.section === "quiz" ? "高考" : "学习";
     }
     const readyLbl = document.getElementById("readyOnlyLabel");
     if (readyLbl) {
       readyLbl.textContent = state.section === "study" ? "仅显示已就绪知识点" : "仅显示已就绪题库";
     }
+    const searchEl = document.getElementById("chapterSearch");
+    if (searchEl) {
+      searchEl.placeholder = state.section === "gaokao"
+        ? "搜索试卷、省份、年份或考点..."
+        : "搜索章节序号或名称...";
+    }
+    const modChips = document.getElementById("moduleChips");
+    const gkPanel = document.getElementById("gkFilterPanel");
+    const readyRow = document.getElementById("readyFilterRow");
+    if (modChips) modChips.style.display = state.section === "gaokao" ? "none" : "flex";
+    if (gkPanel) gkPanel.style.display = state.section === "gaokao" ? "flex" : "none";
+    if (readyRow) readyRow.style.display = state.section === "gaokao" ? "none" : "flex";
+  }
+
+  async function selectGaokao(examId, options = {}) {
+    const meta = getGaokaoMeta(examId);
+    if (!meta) return;
+
+    const reqToken = ++state._gkLoadSeq;
+    const keepSidebarOpen = !!options.keepSidebarOpen;
+    const requestedChapter = typeof options.chapter === "string" ? options.chapter : null;
+
+    state.gkBrowseMode = "paper";
+    state.currentGaokaoId = examId;
+    state.store.lastGaokaoId = examId;
+    saveStore();
+
+    state.gkChapterFilter = requestedChapter || "全部考点";
+    state.gkTypeTab = "all";
+    state.gkShuffledOrder = null;
+    state.gkIndex = 0;
+    state.gaokaoLoadError = null;
+    state.gkLoadingProgress = "";
+    state.gkListAllExpanded = false;
+    setFilterPageOpen(false);
+
+    const mobTitle = document.getElementById("mobileChapterTitle");
+    if (mobTitle) mobTitle.textContent = meta.title;
+
+    if (!keepSidebarOpen) {
+      document.getElementById("sidebar").classList.remove("open");
+      document.getElementById("sidebarBackdrop")?.classList.remove("open");
+    }
+
+    if (state.loadedGaokao[meta.id]) {
+      state.currentGaokao = state.loadedGaokao[meta.id];
+      state.loadingGaokao = false;
+      renderSidebar();
+      renderWorkspace();
+      return;
+    }
+
+    state.currentGaokao = null;
+    state.loadingGaokao = true;
+    renderSidebar();
+    renderWorkspace();
+    try {
+      const exam = await loadGaokaoExam(meta);
+      if (reqToken !== state._gkLoadSeq) return;
+      state.loadedGaokao[meta.id] = exam;
+      state.currentGaokao = exam;
+      state.loadingGaokao = false;
+    } catch (err) {
+      if (reqToken !== state._gkLoadSeq) return;
+      state.gaokaoLoadError = err.message;
+      state.loadingGaokao = false;
+    }
+    renderSidebar();
+    renderWorkspace();
+  }
+
+  async function selectGaokaoChapter(chapterId, options = {}) {
+    const chMeta = getChapterMeta(chapterId);
+    if (!chMeta) return;
+
+    const reqToken = ++state._gkLoadSeq;
+    const keepSidebarOpen = !!options.keepSidebarOpen;
+
+    state.gkBrowseMode = "chapter";
+    state.currentGaokaoChapterId = chapterId;
+    state.gkChapterFilter = "全部考点";
+    state.gkTypeTab = "all";
+    state.gkShuffledOrder = null;
+    state.gkIndex = 0;
+    state.gaokaoLoadError = null;
+    state.gkListAllExpanded = false;
+    setFilterPageOpen(false);
+
+    const mobTitle = document.getElementById("mobileChapterTitle");
+    if (mobTitle) mobTitle.textContent = `${chMeta.num} ${chMeta.title} · 高考真题`;
+
+    if (!keepSidebarOpen) {
+      document.getElementById("sidebar").classList.remove("open");
+      document.getElementById("sidebarBackdrop")?.classList.remove("open");
+    }
+
+    const matchingMetas = state.gaokaoManifest.filter(g =>
+      Array.isArray(g.chapters) && g.chapters.some(c => c.id === chapterId)
+    );
+
+    const needLoad = matchingMetas.filter(m => !state.loadedGaokao[m.id]);
+    if (needLoad.length > 0) {
+      state.currentGaokao = null;
+      state.loadingGaokao = true;
+      state.gkLoadingProgress = `正在汇总「${chMeta.num} ${chMeta.title}」相关真题（0 / ${needLoad.length} 套）…`;
+      renderSidebar();
+      renderWorkspace();
+
+      const BATCH_SIZE = 10;
+      let loadedDone = 0;
+      let firstErr = null;
+      for (let i = 0; i < needLoad.length; i += BATCH_SIZE) {
+        if (reqToken !== state._gkLoadSeq) return;
+        const batch = needLoad.slice(i, i + BATCH_SIZE);
+        await Promise.all(batch.map(m =>
+          loadGaokaoExam(m)
+            .then(exam => {
+              state.loadedGaokao[m.id] = exam;
+            })
+            .catch(err => {
+              if (!firstErr) firstErr = err;
+            })
+            .finally(() => {
+              loadedDone++;
+            })
+        ));
+        if (reqToken !== state._gkLoadSeq) return;
+        state.gkLoadingProgress = `正在汇总「${chMeta.num} ${chMeta.title}」相关真题（${loadedDone} / ${needLoad.length} 套）…`;
+        const progressEl = document.getElementById("gkLoadingProgressText");
+        if (progressEl) progressEl.textContent = state.gkLoadingProgress;
+      }
+
+      if (reqToken !== state._gkLoadSeq) return;
+      if (matchingMetas.every(m => !state.loadedGaokao[m.id]) && firstErr) {
+        state.gaokaoLoadError = firstErr.message;
+        state.loadingGaokao = false;
+        state.gkLoadingProgress = "";
+        renderSidebar();
+        renderWorkspace();
+        return;
+      }
+    }
+
+    const aggregated = [];
+    for (const meta of matchingMetas) {
+      const ex = state.loadedGaokao[meta.id];
+      if (!ex || !Array.isArray(ex.questions)) continue;
+      const groupById = new Map();
+      for (const grp of ex.groups || []) {
+        if (grp && grp.id) {
+          groupById.set(grp.id, { ...grp, id: `${ex.id}__${grp.id}` });
+        }
+      }
+      for (const q of ex.questions) {
+        if (Array.isArray(q.chapters) && q.chapters.some(c => c.id === chapterId)) {
+          aggregated.push({
+            ...q,
+            _examId: ex.id,
+            _examYear: ex.year,
+            _examProvince: ex.province,
+            _examTitle: ex.title,
+            _group: q.groupId ? (groupById.get(q.groupId) || null) : null
+          });
+        }
+      }
+    }
+
+    state.gkChapterCounts[chapterId] = aggregated.length;
+    state.currentGaokao = {
+      id: `chapter_${chMeta.id}`,
+      isChapterView: true,
+      chapterId: chMeta.id,
+      chapterNum: chMeta.num,
+      title: `${chMeta.num} ${chMeta.title} · 高考真题`,
+      year: "",
+      province: "",
+      sourceExamCount: matchingMetas.length,
+      groups: [],
+      questions: aggregated
+    };
+    state.loadingGaokao = false;
+    state.gkLoadingProgress = "";
+    renderSidebar();
+    renderWorkspace();
+  }
+
+  function getFilteredGaokaoQuestions() {
+    if (!state.currentGaokao) return [];
+    let list = state.currentGaokao.questions.slice();
+    if (state.gkChapterFilter !== "全部考点") {
+      list = list.filter(q => Array.isArray(q.chapters) && q.chapters.some(c => c.id === state.gkChapterFilter));
+    }
+    if (state.gkTypeTab === "choice" || state.gkTypeTab === "short") {
+      list = list.filter(q => q.type === state.gkTypeTab);
+    } else if (state.gkTypeTab === "review") {
+      list = list.filter(q => {
+        const p = getGaokaoProgress(q.id);
+        return p && (p.status === "wrong" || p.status === "partial");
+      });
+    } else if (state.gkTypeTab === "starred") {
+      list = list.filter(q => isGaokaoStarred(q.id));
+    }
+    if (state.gkShuffledOrder) {
+      const orderMap = new Map(state.gkShuffledOrder.map((id, idx) => [id, idx]));
+      list.sort((a, b) => (orderMap.get(a.id) ?? 9999) - (orderMap.get(b.id) ?? 9999));
+    }
+    return list;
   }
 
   async function selectChapter(chapterId, options = {}) {
@@ -3463,6 +4939,9 @@
     if (state.section === "study") {
       return state.noteTab !== "all" || !!state.noteSearchQuery.trim() || state.noteViewMode !== "card" || state.noteMaskMode;
     }
+    if (state.section === "gaokao") {
+      return state.gkTypeTab !== "all" || state.gkChapterFilter !== "全部考点" || !!state.gkShuffledOrder || state.gkViewMode !== "card";
+    }
     return state.typeTab !== "all" || !!state.shuffledOrder || state.viewMode !== "card";
   }
 
@@ -3486,7 +4965,8 @@
     hud.classList.remove("hidden");
 
     const isStudy = cfg.mode === "study";
-    const activeTopic = cfg.activeTopic && cfg.activeTopic !== "全部专题" ? cfg.activeTopic : "";
+    const isGaokao = cfg.mode === "gaokao";
+    const activeTopic = cfg.activeTopic && cfg.activeTopic !== "全部专题" && cfg.activeTopic !== "全部考点" ? cfg.activeTopic : "";
     const shortTopic = activeTopic.length > 18 ? activeTopic.slice(0, 18) + "…" : activeTopic;
     const items = cfg.items || [];
 
@@ -3496,6 +4976,7 @@
           let kindCls = "";
           let starMark = "";
           let titleTip = "";
+          let numLabel = idx + 1;
           if (isStudy) {
             const st = getNoteStatus(item.id);
             stCls = st ? `st-${st}` : "";
@@ -3504,6 +4985,12 @@
               : item.kind === "callout" ? "is-callout" : "";
             starMark = isNoteStarred(item.id) ? "★" : "";
             titleTip = item.title || "";
+          } else if (isGaokao) {
+            const p = getGaokaoProgress(item.id);
+            stCls = p ? `st-${p.status}` : "";
+            starMark = isGaokaoStarred(item.id) ? "★" : "";
+            numLabel = item.num || (idx + 1);
+            titleTip = (item.chapters || []).map(c => c.title).join(" / ");
           } else {
             const p = getQuestionProgress(item.id);
             stCls = p ? `st-${p.status}` : "";
@@ -3511,7 +4998,7 @@
             titleTip = item.keyPoint || item.topic || "";
           }
           const curCls = idx === cfg.currentIndex ? "current" : "";
-          return `<button class="nav-pill ${stCls} ${curCls} ${kindCls}" data-top-nav="${idx}" title="${escapeHtml(titleTip)}">${idx + 1}${starMark}</button>`;
+          return `<button class="nav-pill ${stCls} ${curCls} ${kindCls}" data-top-nav="${idx}" title="${escapeHtml(titleTip)}">${numLabel}${starMark}</button>`;
         }).join("")
       : `<span class="top-nav-empty">当前筛选暂无内容</span>`;
 
@@ -3536,7 +5023,7 @@
             <div class="desktop-only-tools">
               ${renderFontControlHtml()}
               <button id="desktopFilterBtn" class="btn btn-sm">⚙ 筛选与设置</button>
-              <button id="desktopSwitchSecBtn" class="btn btn-sm btn-primary">${isStudy ? "✍️ 去刷本章题" : "📖 复习知识点"}</button>
+              <button id="desktopSwitchSecBtn" class="btn btn-sm btn-primary">${isStudy ? "✍️ 去刷本章题" : isGaokao ? "📖 复习知识点" : "📖 复习知识点"}</button>
             </div>
           </div>
         </div>
@@ -3562,6 +5049,11 @@
         state.noteIndex = 0;
         renderSidebar();
         renderStudyWorkspace();
+      } else if (isGaokao) {
+        state.gkChapterFilter = "全部考点";
+        state.gkIndex = 0;
+        renderSidebar();
+        renderGaokaoWorkspace();
       } else {
         state.topicFilter = "全部专题";
         state.currentIndex = 0;
@@ -3578,6 +5070,16 @@
           state.noteViewMode = "card";
           renderStudyWorkspace();
           document.querySelector(".workspace-scroll")?.scrollTo({ top: 0, behavior: "smooth" });
+        } else if (isGaokao) {
+          if (state.gkViewMode === "card") {
+            state.gkIndex = idx;
+            renderGaokaoWorkspace();
+            document.querySelector(".workspace-scroll")?.scrollTo({ top: 0, behavior: "smooth" });
+          } else {
+            const targetQ = items[idx];
+            const el = targetQ && document.getElementById("gkcard-" + targetQ.id);
+            if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
         } else {
           if (state.viewMode === "card") {
             state.currentIndex = idx;
@@ -3622,6 +5124,288 @@
   function renderFilterPage() {
     const overlay = document.getElementById("filterPageOverlay");
     if (!overlay) return;
+
+    const fzIdx = state.store.fontScaleIdx ?? 1;
+    const fzPillsHtml = FONT_SCALE_LABELS.map((lbl, idx) =>
+      `<button class="filter-fz-btn ${fzIdx === idx ? "active" : ""}" data-fp-fz="${idx}">${lbl}</button>`
+    ).join("");
+
+    if (state.section === "gaokao") {
+      const exam = state.currentGaokao;
+      const isChapterView = !!(exam && exam.isChapterView);
+      const gkMeta = isChapterView ? null : getGaokaoMeta(state.currentGaokaoId);
+      if (!exam || (!isChapterView && !gkMeta)) {
+        overlay.innerHTML = `
+          <div class="filter-page-sheet">
+            <div class="filter-page-header">
+              <strong>筛选与设置</strong>
+              <button id="closeFilterPageBtn" class="btn btn-sm btn-primary">完成</button>
+            </div>
+            <div class="filter-page-body">
+              <div class="empty-card"><p>请先从左侧选择高考真题卷或章节分类。</p></div>
+            </div>
+          </div>`;
+        document.getElementById("closeFilterPageBtn")?.addEventListener("click", () => setFilterPageOpen(false));
+        return;
+      }
+
+      const allQ = exam.questions || [];
+      const totalCount = allQ.length;
+      const masteredCount = allQ.filter(q => getGaokaoProgress(q.id)?.status === "mastered").length;
+      const reviewCount = allQ.filter(q => {
+        const s = getGaokaoProgress(q.id)?.status;
+        return s === "wrong" || s === "partial";
+      }).length;
+      const starredCount = allQ.filter(q => isGaokaoStarred(q.id)).length;
+      const choiceCount = allQ.filter(q => q.type === "choice").length;
+      const shortCount = allQ.filter(q => q.type === "short").length;
+      const masteryPct = totalCount > 0 ? Math.round((masteredCount / totalCount) * 100) : 0;
+      const filteredQ = getFilteredGaokaoQuestions();
+      const chapters = isChapterView ? [] : getGaokaoChapters(gkMeta);
+
+      const tabs = [
+        { key: "all", label: "全部真题", count: totalCount },
+        { key: "choice", label: "选择题", count: choiceCount },
+        { key: "short", label: "非选择题", count: shortCount },
+        { key: "review", label: "待复习/错题", count: reviewCount },
+        { key: "starred", label: "收藏夹", count: starredCount }
+      ];
+
+      overlay.innerHTML = `
+        <div class="filter-page-sheet" role="dialog" aria-modal="true" aria-label="高考真题筛选与设置">
+          <div class="filter-page-header">
+            <div class="filter-page-header-text">
+              <div class="filter-page-eyebrow">${isChapterView ? `按章节分类 · 汇总 ${exam.sourceExamCount || 0} 套高考卷` : `${escapeHtml(exam.year)}年 · ${escapeHtml(exam.province)}卷 · 高考题检验`}</div>
+              <div class="filter-page-title">${escapeHtml(exam.title)}</div>
+            </div>
+            <button id="closeFilterPageBtn" class="btn btn-sm btn-primary">完成</button>
+          </div>
+
+          <div class="filter-page-body">
+            <section class="filter-section">
+              <div class="filter-section-head">
+                <span class="filter-section-title">${isChapterView ? "本章真题检验进度" : "本卷检验进度"}</span>
+                <span style="font-size:12px;color:var(--ink-muted);">${isChapterView ? `共 ${totalCount} 道真题` : `满分 ${exam.totalScore || 100} 分 · ${escapeHtml(exam.duration || "75分钟")}`}</span>
+              </div>
+              <div class="filter-stat-grid">
+                <div class="filter-stat-card">
+                  <div class="filter-stat-val pass">${masteredCount}/${totalCount}</div>
+                  <div class="filter-stat-lbl">已过关 (${masteryPct}%)</div>
+                </div>
+                <div class="filter-stat-card">
+                  <div class="filter-stat-val wrong">${reviewCount}</div>
+                  <div class="filter-stat-lbl">待巩固</div>
+                </div>
+                <div class="filter-stat-card">
+                  <div class="filter-stat-val">${starredCount}</div>
+                  <div class="filter-stat-lbl">收藏</div>
+                </div>
+              </div>
+              <div class="top-progress-track" style="margin-top:10px;height:6px;">
+                <div class="top-progress-fill" style="width:${masteryPct}%"></div>
+              </div>
+            </section>
+
+            <section class="filter-section">
+              <div class="filter-section-title">题型与掌握状态</div>
+              <div class="filter-pill-grid">
+                ${tabs.map(t => `
+                  <button class="filter-pill-btn ${state.gkTypeTab === t.key ? "active" : ""}" data-fp-gk-tab="${t.key}">
+                    <span>${t.label}</span>
+                    <span class="filter-pill-count">${t.count}</span>
+                  </button>
+                `).join("")}
+              </div>
+            </section>
+
+            ${!isChapterView ? `
+            <section class="filter-section">
+              <div class="filter-section-head">
+                <span class="filter-section-title">按考点（目录章节）筛选</span>
+                <span style="font-size:11.5px;color:var(--ink-muted);">支持一题多考点匹配</span>
+              </div>
+              <div class="filter-pill-grid">
+                <button class="filter-pill-btn ${state.gkChapterFilter === "全部考点" ? "active" : ""}" data-fp-gk-ch="全部考点">
+                  <span>全部考点</span>
+                  <span class="filter-pill-count">${totalCount}</span>
+                </button>
+                ${chapters.map(ch => {
+                  const cnt = getGaokaoChapterQuestionCount(gkMeta, ch.id);
+                  return `
+                    <button class="filter-pill-btn ${state.gkChapterFilter === ch.id ? "active" : ""}" data-fp-gk-ch="${escapeHtml(ch.id)}">
+                      <span>${escapeHtml(ch.title)}</span>
+                      <span class="filter-pill-count">${cnt != null ? cnt : ""}</span>
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+            </section>
+            ` : ""}
+
+            <section class="filter-section">
+              <div class="filter-section-title">做题模式与字号</div>
+              <div class="filter-option-row">
+                <span class="filter-option-label">显示视图</span>
+                <div class="mode-switch">
+                  <button class="mode-btn ${state.gkViewMode === "card" ? "active" : ""}" data-fp-gk-mode="card">逐题检验</button>
+                  <button class="mode-btn ${state.gkViewMode === "list" ? "active" : ""}" data-fp-gk-mode="list">整卷浏览</button>
+                </div>
+              </div>
+              <div class="filter-option-row">
+                <span class="filter-option-label">题目顺序</span>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <button id="fpGkShuffleBtn" class="btn btn-sm ${state.gkShuffledOrder ? "btn-indigo" : ""}">
+                    ${state.gkShuffledOrder ? "恢复原卷顺序" : "随机打乱"}
+                  </button>
+                  ${state.gkViewMode === "list" ? `
+                    <button id="fpGkExpandAllBtn" class="btn btn-sm">${state.gkListAllExpanded ? "收起全部答案" : "展开全部答案"}</button>
+                  ` : ""}
+                </div>
+              </div>
+              <div class="filter-option-row">
+                <span class="filter-option-label">正文字号</span>
+                <div class="filter-fz-grid">${fzPillsHtml}</div>
+              </div>
+            </section>
+
+            <section class="filter-section">
+              <div class="filter-section-head">
+                <span class="filter-section-title">全部题号速览（${filteredQ.length} 题）</span>
+                <span style="font-size:11.5px;color:var(--ink-muted);">点击直达对应真题</span>
+              </div>
+              ${filteredQ.length > 0 ? `
+                <div class="filter-nav-grid">
+                  ${filteredQ.map((q, idx) => {
+                    const p = getGaokaoProgress(q.id);
+                    const stCls = p ? `st-${p.status}` : "";
+                    const curCls = state.gkViewMode === "card" && idx === state.gkIndex ? "current" : "";
+                    const starMark = isGaokaoStarred(q.id) ? "★" : "";
+                    return `<button class="nav-pill ${stCls} ${curCls}" data-fp-gk-nav="${idx}" title="${escapeHtml((q.chapters || []).map(c => c.title).join(" / "))}">${q.num || (idx + 1)}${starMark}</button>`;
+                  }).join("")}
+                </div>
+              ` : `<div style="font-size:13px;color:var(--ink-muted);padding:6px 0;">当前筛选条件下暂无题目</div>`}
+            </section>
+
+            <section class="filter-section">
+              <div class="filter-section-title">数据与工具</div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                <button id="fpExportGkBtn" class="btn btn-sm">导出 JSON</button>
+                <button id="fpResetGkBtn" class="btn btn-sm">重置本卷进度</button>
+                <button id="fpFormatHelpBtn" class="btn btn-sm">格式说明</button>
+              </div>
+            </section>
+          </div>
+
+          <div class="filter-page-footer">
+            <button id="fpResetGkFiltersBtn" class="btn">重置筛选</button>
+            <button id="fpDoneBtn" class="btn btn-primary" style="flex:1;">查看 ${filteredQ.length} 道真题</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("closeFilterPageBtn")?.addEventListener("click", () => setFilterPageOpen(false));
+      document.getElementById("fpDoneBtn")?.addEventListener("click", () => setFilterPageOpen(false));
+      document.getElementById("fpResetGkFiltersBtn")?.addEventListener("click", () => {
+        state.gkChapterFilter = "全部考点";
+        state.gkTypeTab = "all";
+        state.gkShuffledOrder = null;
+        state.gkViewMode = "card";
+        state.gkIndex = 0;
+        renderSidebar();
+        renderGaokaoWorkspace();
+      });
+      overlay.querySelectorAll("[data-fp-gk-tab]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.gkTypeTab = btn.dataset.fpGkTab;
+          state.gkIndex = 0;
+          renderGaokaoWorkspace();
+        });
+      });
+      overlay.querySelectorAll("[data-fp-gk-ch]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.gkChapterFilter = btn.dataset.fpGkCh;
+          state.gkIndex = 0;
+          renderSidebar();
+          renderGaokaoWorkspace();
+        });
+      });
+      overlay.querySelectorAll("[data-fp-gk-mode]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.gkViewMode = btn.dataset.fpGkMode;
+          renderGaokaoWorkspace();
+        });
+      });
+      document.getElementById("fpGkShuffleBtn")?.addEventListener("click", () => {
+        if (state.gkShuffledOrder) {
+          state.gkShuffledOrder = null;
+        } else {
+          const ids = exam.questions.map(q => q.id);
+          for (let i = ids.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [ids[i], ids[j]] = [ids[j], ids[i]];
+          }
+          state.gkShuffledOrder = ids;
+        }
+        state.gkIndex = 0;
+        renderGaokaoWorkspace();
+      });
+      document.getElementById("fpGkExpandAllBtn")?.addEventListener("click", () => {
+        state.gkListAllExpanded = !state.gkListAllExpanded;
+        renderGaokaoWorkspace();
+      });
+      overlay.querySelectorAll("[data-fp-fz]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.store.fontScaleIdx = Number(btn.dataset.fpFz);
+          applyFontScale(false);
+          renderFilterPage();
+        });
+      });
+      overlay.querySelectorAll("[data-fp-gk-nav]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.fpGkNav);
+          setFilterPageOpen(false);
+          if (state.gkViewMode === "card") {
+            state.gkIndex = idx;
+            renderGaokaoWorkspace();
+            document.querySelector(".workspace-scroll")?.scrollTo({ top: 0, behavior: "smooth" });
+          } else {
+            const targetQ = filteredQ[idx];
+            const el = targetQ && document.getElementById("gkcard-" + targetQ.id);
+            if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
+      document.getElementById("fpExportGkBtn")?.addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(exam, null, 2)], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `${exam.id}_${exam.title}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("已导出本套高考真题 JSON");
+      });
+      document.getElementById("fpResetGkBtn")?.addEventListener("click", () => {
+        if (!confirm(`确定要清空「${exam.title}」的全部作答与过关记录吗？`)) return;
+        for (const q of exam.questions) {
+          delete state.store.gaokaoProgress[q.id];
+          delete state.gkRevealedShort[q.id];
+        }
+        saveStore();
+        renderSidebar();
+        renderGaokaoWorkspace();
+        showToast("已重置本卷检验进度");
+      });
+      document.getElementById("fpFormatHelpBtn")?.addEventListener("click", () => {
+        setFilterPageOpen(false);
+        openFormatModal();
+      });
+      overlay.onclick = e => {
+        if (e.target === overlay) setFilterPageOpen(false);
+      };
+      return;
+    }
+
     const meta = getChapterMeta(state.currentChapterId);
     const isStudy = state.section === "study";
 
@@ -3639,11 +5423,6 @@
       document.getElementById("closeFilterPageBtn")?.addEventListener("click", () => setFilterPageOpen(false));
       return;
     }
-
-    const fzIdx = state.store.fontScaleIdx ?? 1;
-    const fzPillsHtml = FONT_SCALE_LABELS.map((lbl, idx) =>
-      `<button class="filter-fz-btn ${fzIdx === idx ? "active" : ""}" data-fp-fz="${idx}">${lbl}</button>`
-    ).join("");
 
     if (isStudy) {
       const notes = state.currentNotes;
@@ -4162,6 +5941,10 @@
   // =========================================================================
   function renderSidebar() {
     updateSectionButtons();
+    if (state.section === "gaokao") {
+      renderGaokaoSidebar();
+      return;
+    }
     const isStudy = state.section === "study";
 
     const modules = ["全部", ...new Set(state.manifest.map(m => m.module))];
@@ -4334,12 +6117,186 @@
     });
   }
 
+  function renderGaokaoSidebar() {
+    const gkPanel = document.getElementById("gkFilterPanel");
+    const isChapterMode = state.gkBrowseMode === "chapter";
+    const provinces = ["全部省份", ...new Set(state.gaokaoManifest.map(g => g.province).filter(Boolean))];
+    const years = ["全部年份", ...[...new Set(state.gaokaoManifest.map(g => g.year).filter(Boolean))].sort((a, b) => b - a).map(String)];
+
+    if (gkPanel) {
+      gkPanel.innerHTML = `
+        <div class="gk-mode-tabs" role="tablist" aria-label="高考真题目录模式">
+          <button class="gk-mode-tab ${!isChapterMode ? "active" : ""}" data-gk-browse="paper" role="tab">📄 按试卷 (${state.gaokaoManifest.length})</button>
+          <button class="gk-mode-tab ${isChapterMode ? "active" : ""}" data-gk-browse="chapter" role="tab">📚 按章节分类 (${state.manifest.length})</button>
+        </div>
+        ${!isChapterMode ? `
+          <div class="gk-select-row">
+            <select id="gkProvSelect" class="gk-select" aria-label="按省份筛选">
+              ${provinces.map(p => `<option value="${escapeHtml(p)}" ${state.gkProvinceFilter === p ? "selected" : ""}>${escapeHtml(p === "全部省份" ? `全部省份 (${provinces.length - 1})` : p)}</option>`).join("")}
+            </select>
+            <select id="gkYearSelect" class="gk-select" aria-label="按年份筛选">
+              ${years.map(y => `<option value="${escapeHtml(y)}" ${String(state.gkYearFilter) === y ? "selected" : ""}>${escapeHtml(y === "全部年份" ? "全部年份" : y + "年")}</option>`).join("")}
+            </select>
+          </div>
+        ` : `
+          <div class="gk-chapter-mode-hint">点击任意章节，汇总全部 ${state.gaokaoManifest.length} 套高考卷中考查该章节的所有真题</div>
+        `}
+      `;
+
+      gkPanel.querySelectorAll("[data-gk-browse]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const nextMode = btn.dataset.gkBrowse;
+          if (nextMode === state.gkBrowseMode) return;
+          state.gkBrowseMode = nextMode;
+          if (nextMode === "chapter") {
+            const targetCh = state.currentGaokaoChapterId || (state.manifest[0] && state.manifest[0].id);
+            if (targetCh) selectGaokaoChapter(targetCh, { keepSidebarOpen: true });
+            else renderGaokaoSidebar();
+          } else {
+            const targetGk = state.currentGaokaoId || state.store.lastGaokaoId || (state.gaokaoManifest[0] && state.gaokaoManifest[0].id);
+            if (targetGk) selectGaokao(targetGk, { keepSidebarOpen: true });
+            else renderGaokaoSidebar();
+          }
+        });
+      });
+
+      document.getElementById("gkProvSelect")?.addEventListener("change", e => {
+        state.gkProvinceFilter = e.target.value;
+        renderGaokaoSidebar();
+      });
+      document.getElementById("gkYearSelect")?.addEventListener("change", e => {
+        state.gkYearFilter = e.target.value;
+        renderGaokaoSidebar();
+      });
+    }
+
+    const q = normalizeText(state.searchQuery);
+    const listEl = document.getElementById("chapterList");
+
+    if (isChapterMode) {
+      const filteredChapters = state.manifest.filter(m => {
+        if (!q) return true;
+        const hay = normalizeText(`${m.num} ${m.title} ${m.module}`);
+        return hay.includes(q);
+      });
+
+      if (filteredChapters.length === 0) {
+        listEl.innerHTML = `<div style="padding:20px;text-align:center;color:var(--ink-muted);font-size:13px;">没有匹配的章节分类</div>`;
+        return;
+      }
+
+      const byModule = new Map();
+      for (const m of filteredChapters) {
+        const mod = m.module || "其他模块";
+        if (!byModule.has(mod)) byModule.set(mod, []);
+        byModule.get(mod).push(m);
+      }
+
+      let html = "";
+      for (const [modName, items] of byModule.entries()) {
+        html += `<div class="module-group-title">${escapeHtml(modName)}</div>`;
+        for (const m of items) {
+          const active = state.gkBrowseMode === "chapter" && state.currentGaokaoChapterId === m.id;
+          const examCnt = state.gaokaoManifest.filter(g =>
+            Array.isArray(g.chapters) && g.chapters.some(c => c.id === m.id)
+          ).length;
+          const cachedQ = state.gkChapterCounts[m.id];
+          const badgeText = typeof cachedQ === "number" ? `${cachedQ} 题` : `${examCnt} 套卷`;
+
+          html += `
+            <div class="chapter-group">
+              <button class="chapter-item ${active ? "active" : ""}" data-gk-all-ch="${escapeHtml(m.id)}">
+                <div class="chapter-item-top">
+                  <span class="chapter-num" style="color:var(--indigo);">${escapeHtml(m.num)}</span>
+                  <span class="status-pill study-ready">${badgeText}</span>
+                </div>
+                <div class="chapter-title-text">${escapeHtml(m.title)}</div>
+              </button>
+            </div>
+          `;
+        }
+      }
+
+      listEl.innerHTML = html;
+      listEl.querySelectorAll("[data-gk-all-ch]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectGaokaoChapter(btn.dataset.gkAllCh, { keepSidebarOpen: false });
+        });
+      });
+      return;
+    }
+
+    const filtered = state.gaokaoManifest.filter(g => {
+      if (state.gkProvinceFilter !== "全部省份" && g.province !== state.gkProvinceFilter) return false;
+      if (state.gkYearFilter !== "全部年份" && String(g.year) !== String(state.gkYearFilter)) return false;
+      if (q) {
+        const chText = (g.chapters || []).map(c => c.title).join(" ");
+        const hay = normalizeText(`${g.year} ${g.province} ${g.title} ${g.fullTitle || ""} ${chText}`);
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    if (filtered.length === 0) {
+      listEl.innerHTML = `<div style="padding:20px;text-align:center;color:var(--ink-muted);font-size:13px;">没有匹配的高考真题卷</div>`;
+      return;
+    }
+
+    const byYear = new Map();
+    for (const item of filtered) {
+      const yk = `${item.year || "未知"} 年高考真题`;
+      if (!byYear.has(yk)) byYear.set(yk, []);
+      byYear.get(yk).push(item);
+    }
+
+    let html = "";
+    for (const [yearLabel, items] of byYear.entries()) {
+      html += `<div class="module-group-title">${escapeHtml(yearLabel)}</div>`;
+      for (const g of items) {
+        const active = state.gkBrowseMode === "paper" && g.id === state.currentGaokaoId;
+        const gc = getGaokaoCounts(g);
+        const total = gc.total || 0;
+        const done = getGaokaoMasteryCount(g);
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+        html += `
+          <div class="chapter-group">
+            <button class="chapter-item ${active ? "active" : ""}" data-gk-paper="${escapeHtml(g.id)}">
+              <div class="chapter-item-top">
+                <span class="chapter-num" style="color:var(--indigo);">${escapeHtml(g.year)} · ${escapeHtml(g.province)}卷</span>
+                <span class="status-pill study-ready">${total} 题</span>
+              </div>
+              <div class="chapter-title-text">${escapeHtml(g.title)}</div>
+              ${total > 0 ? `
+                <div class="mini-progress-wrap">
+                  <div class="mini-progress-track">
+                    <div class="mini-progress-fill" style="width:${pct}%"></div>
+                  </div>
+                  <span class="mini-progress-label">${done}/${total}</span>
+                </div>
+              ` : ""}
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    listEl.innerHTML = html;
+    listEl.querySelectorAll("[data-gk-paper]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        selectGaokao(btn.dataset.gkPaper, { keepSidebarOpen: false });
+      });
+    });
+  }
+
   // =========================================================================
   // 7. 主工作区分发
   // =========================================================================
   function renderWorkspace() {
     if (state.section === "study") {
       renderStudyWorkspace();
+    } else if (state.section === "gaokao") {
+      renderGaokaoWorkspace();
     } else {
       renderQuizWorkspace();
     }
@@ -4375,11 +6332,9 @@
           <p>${escapeHtml(state.notesLoadError)}</p>
           <p style="margin-top:12px;">
             <button id="retryNotesBtn" class="btn btn-primary">重试加载</button>
-            <button id="fallbackImportNotesBtn" class="btn" style="margin-left:8px;">手动导入知识点文件</button>
           </p>
         </div>`;
       document.getElementById("retryNotesBtn")?.addEventListener("click", () => selectChapter(meta.id));
-      document.getElementById("fallbackImportNotesBtn")?.addEventListener("click", () => document.getElementById("fileInput").click());
       return;
     }
 
@@ -4390,14 +6345,8 @@
         <div class="empty-card">
           <div style="margin-bottom:8px;"><span class="module-tag">${escapeHtml(meta.module)}</span></div>
           <h2>${escapeHtml(meta.num)} ${escapeHtml(meta.title)}（暂无知识点卡片）</h2>
-          <p>请确认 <code>notes/${escapeHtml(meta.id)}.js</code> 已就绪，或直接拖拽知识点卡片文件到页面导入。</p>
-          <div style="margin-top:16px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
-            <button id="importNotesDirectBtn" class="btn btn-primary">导入知识点卡片文件</button>
-            <button id="openFormatNotesBtn" class="btn">查看格式说明</button>
-          </div>
+          <p>请确认 <code>notes/${escapeHtml(meta.id)}.js</code> 位于 <code>notes/</code> 目录下。</p>
         </div>`;
-      document.getElementById("importNotesDirectBtn")?.addEventListener("click", () => document.getElementById("fileInput").click());
-      document.getElementById("openFormatNotesBtn")?.addEventListener("click", openFormatModal);
       return;
     }
 
@@ -4895,11 +6844,9 @@
           <p>${escapeHtml(state.loadError)}</p>
           <p style="margin-top:12px;">
             <button id="retryLoadBtn" class="btn btn-primary">重试加载</button>
-            <button id="fallbackImportBtn" class="btn" style="margin-left:8px;">手动导入本地题库文件</button>
           </p>
         </div>`;
       document.getElementById("retryLoadBtn")?.addEventListener("click", () => selectChapter(meta.id));
-      document.getElementById("fallbackImportBtn")?.addEventListener("click", () => document.getElementById("fileInput").click());
       return;
     }
 
@@ -4912,14 +6859,8 @@
           <h2>${escapeHtml(meta.num)} ${escapeHtml(meta.title)}（待转换）</h2>
           <p>该章节尚未生成外附题库文件，对应的原始知识点文档为：</p>
           <p><code style="background:var(--surface-muted);padding:4px 10px;border-radius:6px;">${escapeHtml(meta.source)}</code></p>
-          <div style="margin-top:16px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
-            <button id="importThisBtn" class="btn btn-primary">导入本地题库文件</button>
-            <button id="openFormatBtn" class="btn">查看格式说明</button>
-          </div>
         </div>
       `;
-      document.getElementById("importThisBtn")?.addEventListener("click", () => document.getElementById("fileInput").click());
-      document.getElementById("openFormatBtn")?.addEventListener("click", openFormatModal);
       return;
     }
 
@@ -5568,6 +7509,618 @@
     renderQuizWorkspace();
   }
 
+
+  // =========================================================================
+  // 9.5 高考题检验板块渲染（与刷题过关一致 + 材料/离线图/多考点）
+  // =========================================================================
+  function openImageLightbox(src, caption) {
+    const lb = document.getElementById("imgLightbox");
+    const img = document.getElementById("lightboxImg");
+    const cap = document.getElementById("lightboxCap");
+    if (!lb || !img) return;
+    img.src = src;
+    img.alt = caption || "";
+    if (cap) cap.textContent = caption || "";
+    lb.classList.add("open");
+    lb.setAttribute("aria-hidden", "false");
+  }
+
+  function closeImageLightbox() {
+    const lb = document.getElementById("imgLightbox");
+    if (!lb) return;
+    lb.classList.remove("open");
+    lb.setAttribute("aria-hidden", "true");
+  }
+
+  function findGaokaoQuestion(qId) {
+    return state.currentGaokao?.questions.find(q => q.id === qId) || null;
+  }
+
+  function findGaokaoGroup(groupId, q) {
+    if (q && q._group) return q._group;
+    return state.currentGaokao?.groups?.find(g => g.id === groupId) || null;
+  }
+
+  function handleGaokaoChoiceSelect(qId, letter) {
+    const q = findGaokaoQuestion(qId);
+    if (!q) return;
+    const isRight = letter === q.answer;
+    state.store.gaokaoProgress[qId] = {
+      userAnswer: letter,
+      status: isRight ? "mastered" : "wrong"
+    };
+    saveStore();
+    renderSidebar();
+    renderGaokaoWorkspace();
+  }
+
+  function renderGaokaoWorkspace() {
+    const ws = document.getElementById("workspace");
+    const isChapterMode = state.gkBrowseMode === "chapter";
+    const meta = isChapterMode ? null : getGaokaoMeta(state.currentGaokaoId);
+    const chMeta = isChapterMode ? getChapterMeta(state.currentGaokaoChapterId) : null;
+
+    if (!isChapterMode && !meta) {
+      hideTopHudBar();
+      hideMobileBottomBar();
+      ws.innerHTML = `<div class="empty-card"><h2>请从左侧选择高考真题卷或章节分类</h2><p>支持按试卷浏览，或切换“按章节分类”一键汇总全卷真题。</p></div>`;
+      return;
+    }
+    if (isChapterMode && !chMeta) {
+      hideTopHudBar();
+      hideMobileBottomBar();
+      ws.innerHTML = `<div class="empty-card"><h2>请从左侧选择章节分类</h2><p>点击任意章节即可汇总全部高考卷中考查该章节的真题。</p></div>`;
+      return;
+    }
+
+    if (state.loadingGaokao) {
+      hideTopHudBar();
+      hideMobileBottomBar();
+      const loadingDesc = state.gkLoadingProgress || (meta ? `${meta.title}（${meta.file || ""}）` : "正在加载高考真题…");
+      ws.innerHTML = `<div class="empty-card"><h2>正在读取高考真题与离线图片…</h2><p id="gkLoadingProgressText">${escapeHtml(loadingDesc)}</p></div>`;
+      return;
+    }
+
+    if (state.gaokaoLoadError) {
+      hideTopHudBar();
+      hideMobileBottomBar();
+      ws.innerHTML = `
+        <div class="empty-card">
+          <h2>高考真题读取受阻</h2>
+          <p>${escapeHtml(state.gaokaoLoadError)}</p>
+          <p style="margin-top:12px;">
+            <button id="retryGkBtn" class="btn btn-primary">重试加载</button>
+          </p>
+        </div>`;
+      document.getElementById("retryGkBtn")?.addEventListener("click", () => {
+        if (isChapterMode && chMeta) selectGaokaoChapter(chMeta.id);
+        else if (meta) selectGaokao(meta.id);
+      });
+      return;
+    }
+
+    const exam = state.currentGaokao;
+    if (!exam) {
+      hideTopHudBar();
+      hideMobileBottomBar();
+      ws.innerHTML = `<div class="empty-card"><h2>暂无真题数据</h2></div>`;
+      return;
+    }
+
+    const allQ = exam.questions || [];
+    const totalCount = allQ.length;
+    const masteredCount = allQ.filter(q => getGaokaoProgress(q.id)?.status === "mastered").length;
+    const reviewCount = allQ.filter(q => {
+      const s = getGaokaoProgress(q.id)?.status;
+      return s === "wrong" || s === "partial";
+    }).length;
+    const masteryPct = totalCount > 0 ? Math.round((masteredCount / totalCount) * 100) : 0;
+
+    const filteredQ = getFilteredGaokaoQuestions();
+    if (state.gkIndex >= filteredQ.length) {
+      state.gkIndex = Math.max(0, filteredQ.length - 1);
+    }
+
+    let activeChTitle = "全部考点";
+    if (!exam.isChapterView && state.gkChapterFilter !== "全部考点") {
+      const chObj = getGaokaoChapters(meta).find(c => c.id === state.gkChapterFilter);
+      activeChTitle = chObj ? chObj.title : state.gkChapterFilter;
+    }
+
+    renderTopHudBar({
+      mode: "gaokao",
+      title: exam.title,
+      doneLabel: "已过关",
+      doneCount: masteredCount,
+      totalCount,
+      reviewCount,
+      pct: masteryPct,
+      activeTopic: activeChTitle,
+      items: filteredQ,
+      currentIndex: state.gkViewMode === "card" ? state.gkIndex : -1
+    });
+
+    let html = "";
+    if (filteredQ.length === 0) {
+      html += `
+        <div class="empty-card">
+          <h2>当前筛选条件下暂无高考真题</h2>
+          <p>可以在右上角“筛选”切换题型或考点，或在左侧目录选择其他试卷。</p>
+          <div style="margin-top:14px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+            <button id="emptyOpenGkFilterBtn" class="btn btn-primary btn-sm">打开筛选设置</button>
+            <button id="emptyResetGkFilterBtn" class="btn btn-sm">恢复显示全部真题</button>
+          </div>
+        </div>`;
+    } else if (state.gkViewMode === "card") {
+      const q = filteredQ[state.gkIndex];
+      html += renderGaokaoQuestionCardHtml(exam, q, state.gkIndex, filteredQ.length);
+      html += `
+        <div class="card-pager">
+          <button id="prevGkBtn" class="btn" ${state.gkIndex === 0 ? "disabled" : ""}>← 上一题</button>
+          <span class="shortcut-hint">快捷键：←/→ 切题 · 选择题按 A-D / 1-4 作答 · 非选择题按 Enter 核对答案 · 点击图片可放大</span>
+          <button id="nextGkBtn" class="btn btn-primary" ${state.gkIndex >= filteredQ.length - 1 ? "disabled" : ""}>下一题 →</button>
+        </div>
+      `;
+    } else {
+      html += filteredQ.map((q, idx) => renderGaokaoQuestionCardHtml(exam, q, idx, filteredQ.length)).join("");
+    }
+
+    ws.innerHTML = html;
+    renderGaokaoMobileBottomBar(filteredQ);
+    bindGaokaoWorkspaceEvents(filteredQ);
+    document.getElementById("emptyOpenGkFilterBtn")?.addEventListener("click", () => setFilterPageOpen(true));
+    document.getElementById("emptyResetGkFilterBtn")?.addEventListener("click", () => {
+      state.gkChapterFilter = "全部考点";
+      state.gkTypeTab = "all";
+      state.gkIndex = 0;
+      renderSidebar();
+      renderGaokaoWorkspace();
+    });
+    if (state.filterPageOpen) renderFilterPage();
+  }
+
+  function renderGaokaoMobileBottomBar(filteredQ) {
+    const bar = document.getElementById("mobileBottomBar");
+    if (!bar) return;
+    if (state.gkViewMode !== "card" || !filteredQ || filteredQ.length === 0) {
+      hideMobileBottomBar();
+      return;
+    }
+    const q = filteredQ[state.gkIndex];
+    const prog = getGaokaoProgress(q.id);
+    let midBtnHtml = "";
+    if (q.type === "choice") {
+      const answered = prog && typeof prog.userAnswer === "string";
+      midBtnHtml = answered
+        ? `<button id="mobGkMidBtn" class="mob-dock-btn">↻ 重做</button>`
+        : `<button id="mobGkMidBtn" class="mob-dock-btn is-indigo">👁 看答案</button>`;
+    } else {
+      const isRevealed = !!state.gkRevealedShort[q.id] || !!(prog && prog.status);
+      midBtnHtml = `<button id="mobGkMidBtn" class="mob-dock-btn ${isRevealed ? "" : "is-indigo"}">${isRevealed ? "收起答案" : "核对答案"}</button>`;
+    }
+
+    bar.classList.remove("hidden");
+    bar.innerHTML = `
+      <button id="mobPrevGkBtn" class="mob-dock-btn" ${state.gkIndex === 0 ? "disabled" : ""}>‹ 上题</button>
+      ${midBtnHtml}
+      <button id="mobGkNavBtn" class="mob-dock-btn is-nav">${state.gkIndex + 1}/${filteredQ.length}</button>
+      <button id="mobNextGkBtn" class="mob-dock-btn is-primary" ${state.gkIndex >= filteredQ.length - 1 ? "disabled" : ""}>下题 ›</button>
+    `;
+
+    document.getElementById("mobPrevGkBtn")?.addEventListener("click", () => {
+      if (state.gkIndex > 0) {
+        state.gkIndex--;
+        renderGaokaoWorkspace();
+        document.querySelector(".workspace-scroll")?.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+    document.getElementById("mobNextGkBtn")?.addEventListener("click", () => {
+      if (state.gkIndex < filteredQ.length - 1) {
+        state.gkIndex++;
+        renderGaokaoWorkspace();
+        document.querySelector(".workspace-scroll")?.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+    document.getElementById("mobGkNavBtn")?.addEventListener("click", () => setFilterPageOpen(true));
+    document.getElementById("mobGkMidBtn")?.addEventListener("click", () => {
+      if (q.type === "choice") {
+        const answered = prog && typeof prog.userAnswer === "string";
+        if (answered) delete state.store.gaokaoProgress[q.id];
+        else state.store.gaokaoProgress[q.id] = { userAnswer: "(已看答案)", status: "wrong" };
+        saveStore();
+        renderSidebar();
+        renderGaokaoWorkspace();
+      } else {
+        state.gkRevealedShort[q.id] = !state.gkRevealedShort[q.id];
+        renderGaokaoWorkspace();
+      }
+    });
+  }
+
+  function renderGaokaoGroupHtml(group) {
+    if (!group) return "";
+    const collapsed = !!state.gkCollapsedGroups[group.id];
+    const imgsHtml = Array.isArray(group.images) && group.images.length > 0
+      ? `
+        <div class="gk-img-grid">
+          ${group.images.map((img, i) => `
+            <figure class="gk-figure">
+              <img class="gk-img" src="${img.dataUri}" alt="${escapeHtml(img.caption || ("试题图 " + (i + 1)))}" data-zoom-cap="${escapeHtml(img.caption || "")}" loading="lazy" />
+              ${img.caption ? `<figcaption class="gk-img-cap">${escapeHtml(img.caption)}（点击放大）</figcaption>` : `<figcaption class="gk-img-cap">点击图片放大查看</figcaption>`}
+            </figure>
+          `).join("")}
+        </div>
+      `
+      : "";
+
+    let tableHtml = "";
+    if (group.table && Array.isArray(group.table.headers)) {
+      tableHtml = `
+        <div class="gk-table-wrap">
+          ${group.table.caption ? `<div class="gk-table-cap">${escapeHtml(group.table.caption)}</div>` : ""}
+          <table class="gk-table">
+            <thead>
+              <tr>${group.table.headers.map(h => `<th>${escapeHtml(h)}</th>`).join("")}</tr>
+            </thead>
+            <tbody>
+              ${(group.table.rows || []).map(row => `<tr>${row.map(cell => `<td>${escapeHtml(cell)}</td>`).join("")}</tr>`).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="gk-group-box">
+        <div class="gk-group-head">
+          <span class="gk-group-label">📄 ${escapeHtml(group.label || "试题材料")}</span>
+          <button class="gk-group-toggle" data-toggle-gk-group="${escapeHtml(group.id)}">${collapsed ? "展开材料与图表 ▾" : "收起材料 ▴"}</button>
+        </div>
+        ${collapsed ? "" : `
+          <div class="gk-group-material">${escapeHtml(group.material || "")}</div>
+          ${imgsHtml}
+          ${tableHtml}
+        `}
+      </div>
+    `;
+  }
+
+  function renderGaokaoQuestionCardHtml(exam, q, idx, total) {
+    const prog = getGaokaoProgress(q.id);
+    const starred = isGaokaoStarred(q.id);
+    const group = findGaokaoGroup(q.groupId, q);
+    const typeLabel = q.type === "choice" ? "选择题" : "非选择题";
+    const statusBadge = prog?.status === "mastered"
+      ? `<span class="status-pill ready">✓ 已过关</span>`
+      : prog?.status === "partial"
+      ? `<span class="status-pill" style="background:var(--warn-soft);color:var(--warn);">△ 漏点待巩固</span>`
+      : prog?.status === "wrong"
+      ? `<span class="status-pill" style="background:var(--wrong-soft);color:var(--wrong);">✕ 待复习</span>`
+      : "";
+
+    const chaptersHtml = Array.isArray(q.chapters) && q.chapters.length > 0
+      ? `
+        <div class="gk-chapters-row">
+          <span class="gk-chapters-label">🎯 考点（${q.chapters.length}）：</span>
+          ${q.chapters.map(ch => {
+            const isAct = exam.isChapterView ? (exam.chapterId === ch.id) : (state.gkChapterFilter === ch.id);
+            const chipTip = exam.isChapterView ? "点击查看全部高考卷中考查该章节的真题" : "点击筛选本卷考查该考点的全部题目";
+            return `
+              <span class="gk-chapter-chip-wrap ${isAct ? "is-active" : ""}">
+                <button class="gk-chapter-chip" data-filter-gk-ch="${escapeHtml(ch.id)}" title="${chipTip}">${escapeHtml(ch.title)}</button>
+                <button class="gk-chapter-study-btn" data-jump-study-ch="${escapeHtml(ch.id)}" title="跳转到知识点学习复习本章">📖</button>
+              </span>
+            `;
+          }).join("")}
+        </div>
+      `
+      : "";
+
+    let bodyHtml = "";
+    if (q.type === "choice") bodyHtml = renderGaokaoChoiceBody(q, prog);
+    else bodyHtml = renderGaokaoShortBody(q, prog);
+
+    return `
+      <article class="q-card q-type-${q.type}" id="gkcard-${escapeHtml(q.id)}" data-gk-qid="${escapeHtml(q.id)}">
+        <div class="q-meta-row">
+          <div class="q-badges">
+            <span class="q-index-badge">第 ${q.num || (idx + 1)} 题（${idx + 1}/${total}）</span>
+            <span class="type-badge type-${q.type}">${typeLabel}</span>
+            <span class="gk-badge-year">${escapeHtml(q._examYear || exam.year)}年</span>
+            <span class="gk-badge-prov">${escapeHtml(q._examProvince || exam.province)}卷</span>
+            ${q.score ? `<span class="gk-badge-score">${q.score}分</span>` : ""}
+            ${statusBadge}
+          </div>
+          <button class="star-btn ${starred ? "starred" : ""}" data-star-gk-qid="${escapeHtml(q.id)}">
+            ${starred ? "★ 已收藏" : "☆ 收藏"}
+          </button>
+        </div>
+        ${chaptersHtml}
+        ${renderGaokaoGroupHtml(group)}
+        ${bodyHtml}
+      </article>
+    `;
+  }
+
+  function renderGaokaoChoiceBody(q, prog) {
+    const letters = ["A", "B", "C", "D"];
+    const answered = prog && typeof prog.userAnswer === "string";
+    const showAnswer = answered || (state.gkViewMode === "list" && state.gkListAllExpanded);
+
+    const optsHtml = (q.options || []).map((optText, i) => {
+      const letter = letters[i];
+      let cls = "";
+      if (showAnswer) {
+        if (letter === q.answer) cls = "opt-correct";
+        else if (answered && prog.userAnswer === letter && letter !== q.answer) cls = "opt-wrong";
+      }
+      return `
+        <button class="option-btn ${cls}" data-gk-choice-qid="${escapeHtml(q.id)}" data-letter="${letter}" ${answered ? "disabled" : ""}>
+          <span class="option-letter">${letter}</span>
+          <span>${escapeHtml(optText)}</span>
+        </button>
+      `;
+    }).join("");
+
+    let feedbackHtml = "";
+    if (showAnswer) {
+      const isRight = answered && prog.userAnswer === q.answer;
+      const boxCls = answered ? (isRight ? "is-correct" : "is-wrong") : "";
+      const head = answered
+        ? (isRight
+          ? `<strong style="color:var(--pass);">✓ 回答正确（答案：${q.answer}）</strong>`
+          : `<strong style="color:var(--wrong);">✕ 回答错误（你的选择：${escapeHtml(prog.userAnswer)} ｜ 正确答案：${q.answer}）</strong>`)
+        : `<strong style="color:var(--primary);">参考答案：${q.answer}</strong>`;
+      feedbackHtml = `
+        <div class="explanation-box ${boxCls}">
+          <div style="margin-bottom:6px;">${head}</div>
+          <div style="white-space:pre-line;">${escapeHtml(q.explanation || "")}</div>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="q-stem">${escapeHtml(q.stem)}</div>
+      <div class="options-list">${optsHtml}</div>
+      ${feedbackHtml}
+      <div class="action-bar">
+        <div class="action-left">
+          ${answered ? `<button class="btn btn-sm" data-gk-retry-qid="${escapeHtml(q.id)}">重做此题</button>` : `<span style="font-size:12.5px;color:var(--ink-muted);">点击选项立即判分</span>`}
+        </div>
+        <div class="action-right">
+          ${!answered ? `<button class="btn btn-sm" data-gk-reveal-choice="${escapeHtml(q.id)}">查看答案与解析</button>` : ""}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderGaokaoShortBody(q, prog) {
+    const draft = prog?.draft || "";
+    const isRevealed = !!state.gkRevealedShort[q.id] || (state.gkViewMode === "list" && state.gkListAllExpanded) || !!(prog && prog.status);
+    const pts = Array.isArray(q.points) ? q.points : [];
+    const checkedPoints = Array.isArray(prog?.checkedPoints)
+      ? prog.checkedPoints
+      : pts.map(() => false);
+
+    const totalPossible = q.score || pts.reduce((s, p) => s + (p.score || 6), 0);
+    const selfScore = pts.reduce((s, p, i) => s + (checkedPoints[i] ? (p.score || 6) : 0), 0);
+
+    let draftBannerHtml = "";
+    if (isRevealed && draft.trim().length > 0) {
+      const allKws = [...new Set(pts.flatMap(p => p.keywords || []))];
+      const normDraft = normalizeText(draft);
+      const hitKws = allKws.filter(kw => normDraft.includes(normalizeText(kw)));
+      if (allKws.length > 0) {
+        draftBannerHtml = `
+          <div class="draft-hit-banner">
+            <strong>草稿采分关键词命中：${hitKws.length} / ${allKws.length}</strong>
+            ${allKws.map(kw => {
+              const hit = hitKws.includes(kw);
+              return `<span class="kw-chip ${hit ? "hit" : "miss"}">${hit ? "✓ " : ""}${escapeHtml(kw)}</span>`;
+            }).join("")}
+          </div>
+        `;
+      }
+    }
+
+    let answerPanelHtml = "";
+    if (isRevealed) {
+      const pointsHtml = pts.map((pt, i) => {
+        const checked = !!checkedPoints[i];
+        return `
+          <div class="point-card ${checked ? "checked" : ""}">
+            <div class="point-header">
+              <span class="point-title">${escapeHtml(pt.title)}</span>
+              <label class="point-check-label">
+                <input type="checkbox" data-gk-pt-qid="${escapeHtml(q.id)}" data-gk-pt-idx="${i}" ${checked ? "checked" : ""} />
+                <span>我答出了此问 (+${pt.score || 6}分)</span>
+              </label>
+            </div>
+            <div class="point-content" style="white-space:pre-line;">${highlightKeywords(pt.content || "", pt.keywords)}</div>
+            ${pt.explanation ? `
+              <div class="gk-point-exp">
+                <span class="gk-point-exp-tag">详解</span>${escapeHtml(pt.explanation)}
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+
+      answerPanelHtml = `
+        ${draftBannerHtml}
+        <div class="points-list">${pointsHtml}</div>
+      `;
+    }
+
+    return `
+      <div class="q-stem">${escapeHtml(q.stem)} <span style="font-size:13px;color:var(--ink-muted);font-weight:600;">（共 ${totalPossible} 分）</span></div>
+      <textarea class="short-draft-box" data-gk-draft-qid="${escapeHtml(q.id)}" placeholder="可在此写出各小题的分点作答思路与关键词（草稿自动保存，核对时自动提示命中的采分关键词）…">${escapeHtml(draft)}</textarea>
+      ${answerPanelHtml}
+      <div class="action-bar">
+        <div class="action-left">
+          <button class="btn ${isRevealed ? "" : "btn-primary"} btn-sm" data-toggle-gk-short="${escapeHtml(q.id)}">
+            ${isRevealed ? "收起标准答案与解析" : "核对参考答案与详解"}
+          </button>
+          ${isRevealed ? `<span style="font-size:13px;font-weight:700;color:var(--primary);">自评得分：${selfScore} / ${totalPossible} 分</span>` : ""}
+        </div>
+        <div class="action-right">
+          <button class="btn btn-pass btn-sm" data-mark-gk-qid="${escapeHtml(q.id)}" data-status="mastered">完全过关</button>
+          <button class="btn btn-warn btn-sm" data-mark-gk-qid="${escapeHtml(q.id)}" data-status="partial">漏点待巩固</button>
+          <button class="btn btn-wrong btn-sm" data-mark-gk-qid="${escapeHtml(q.id)}" data-status="wrong">未掌握(入错题)</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function bindGaokaoWorkspaceEvents(filteredQ) {
+    document.getElementById("prevGkBtn")?.addEventListener("click", () => {
+      if (state.gkIndex > 0) {
+        state.gkIndex--;
+        renderGaokaoWorkspace();
+        document.querySelector(".workspace-scroll")?.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+    document.getElementById("nextGkBtn")?.addEventListener("click", () => {
+      if (state.gkIndex < filteredQ.length - 1) {
+        state.gkIndex++;
+        renderGaokaoWorkspace();
+        document.querySelector(".workspace-scroll")?.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+
+    // 点击图片放大预览
+    document.querySelectorAll(".gk-img").forEach(img => {
+      img.addEventListener("click", () => {
+        openImageLightbox(img.src, img.dataset.zoomCap || img.alt);
+      });
+    });
+
+    // 折叠/展开材料区
+    document.querySelectorAll("[data-toggle-gk-group]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const gid = btn.dataset.toggleGkGroup;
+        state.gkCollapsedGroups[gid] = !state.gkCollapsedGroups[gid];
+        renderGaokaoWorkspace();
+      });
+    });
+
+    // 点击考点胶囊：按章节模式下切换章节全卷汇总，按试卷模式下筛选本卷同考点题目
+    document.querySelectorAll("[data-filter-gk-ch]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const chId = btn.dataset.filterGkCh;
+        if (state.gkBrowseMode === "chapter") {
+          if (chId !== state.currentGaokaoChapterId) {
+            selectGaokaoChapter(chId);
+          }
+          return;
+        }
+        state.gkChapterFilter = state.gkChapterFilter === chId ? "全部考点" : chId;
+        state.gkIndex = 0;
+        renderSidebar();
+        renderGaokaoWorkspace();
+      });
+    });
+
+    // 点击考点右侧 📖 跳转到知识点学习对应章节
+    document.querySelectorAll("[data-jump-study-ch]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const chId = btn.dataset.jumpStudyCh;
+        enterAppSection("study", chId);
+        showToast("已跳转到对应章节知识点学习");
+      });
+    });
+
+    // 收藏
+    document.querySelectorAll("[data-star-gk-qid]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qId = btn.dataset.starGkQid;
+        if (state.store.gaokaoStarred[qId]) delete state.store.gaokaoStarred[qId];
+        else state.store.gaokaoStarred[qId] = true;
+        saveStore();
+        renderGaokaoWorkspace();
+      });
+    });
+
+    // 选择题作答
+    document.querySelectorAll("[data-gk-choice-qid]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        handleGaokaoChoiceSelect(btn.dataset.gkChoiceQid, btn.dataset.letter);
+      });
+    });
+
+    document.querySelectorAll("[data-gk-reveal-choice]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qId = btn.dataset.gkRevealChoice;
+        state.store.gaokaoProgress[qId] = { userAnswer: "(已看答案)", status: "wrong" };
+        saveStore();
+        renderSidebar();
+        renderGaokaoWorkspace();
+      });
+    });
+
+    document.querySelectorAll("[data-gk-retry-qid]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qId = btn.dataset.gkRetryQid;
+        delete state.store.gaokaoProgress[qId];
+        saveStore();
+        renderSidebar();
+        renderGaokaoWorkspace();
+      });
+    });
+
+    // 非选择题草稿、展开答案、采分点勾选、自评过关
+    document.querySelectorAll("[data-gk-draft-qid]").forEach(ta => {
+      ta.addEventListener("input", () => {
+        const qId = ta.dataset.gkDraftQid;
+        const cur = state.store.gaokaoProgress[qId] || {};
+        cur.draft = ta.value;
+        state.store.gaokaoProgress[qId] = cur;
+        saveStore();
+      });
+    });
+
+    document.querySelectorAll("[data-toggle-gk-short]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qId = btn.dataset.toggleGkShort;
+        state.gkRevealedShort[qId] = !state.gkRevealedShort[qId];
+        renderGaokaoWorkspace();
+      });
+    });
+
+    document.querySelectorAll("[data-gk-pt-qid]").forEach(cb => {
+      cb.addEventListener("change", () => {
+        const qId = cb.dataset.gkPtQid;
+        const idx = Number(cb.dataset.gkPtIdx);
+        const q = findGaokaoQuestion(qId);
+        if (!q) return;
+        const cur = state.store.gaokaoProgress[qId] || {};
+        if (!Array.isArray(cur.checkedPoints)) cur.checkedPoints = (q.points || []).map(() => false);
+        cur.checkedPoints[idx] = cb.checked;
+        state.store.gaokaoProgress[qId] = cur;
+        saveStore();
+        renderGaokaoWorkspace();
+      });
+    });
+
+    document.querySelectorAll("[data-mark-gk-qid]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qId = btn.dataset.markGkQid;
+        const status = btn.dataset.status;
+        const q = findGaokaoQuestion(qId);
+        const cur = state.store.gaokaoProgress[qId] || {};
+        cur.status = status;
+        if (q && q.type === "short" && status === "mastered" && !Array.isArray(cur.checkedPoints)) {
+          cur.checkedPoints = (q.points || []).map(() => true);
+        }
+        state.store.gaokaoProgress[qId] = cur;
+        if (q && q.type === "short") state.gkRevealedShort[qId] = true;
+        saveStore();
+        renderSidebar();
+        renderGaokaoWorkspace();
+      });
+    });
+  }
+
   // =========================================================================
   // 10. 全局快捷键与模态框/拖拽事件
   // =========================================================================
@@ -5583,11 +8136,23 @@
     if (e.target.id === "formatModal") closeFormatModal();
   });
 
+  // 图片灯箱关闭
+  document.getElementById("closeLightboxBtn")?.addEventListener("click", closeImageLightbox);
+  document.getElementById("imgLightbox")?.addEventListener("click", e => {
+    if (e.target.id === "imgLightbox") closeImageLightbox();
+  });
+
+  // 返回主页面按钮
+  document.getElementById("sidebarHomeBtn")?.addEventListener("click", showHomePage);
+  document.getElementById("mobileHomeBtn")?.addEventListener("click", showHomePage);
+
   // 顶层板块切换按钮
   document.getElementById("secStudyBtn").addEventListener("click", () => switchSection("study"));
   document.getElementById("secQuizBtn").addEventListener("click", () => switchSection("quiz"));
+  document.getElementById("secGaokaoBtn").addEventListener("click", () => switchSection("gaokao"));
   document.getElementById("mobileSectionToggle").addEventListener("click", () => {
-    switchSection(state.section === "study" ? "quiz" : "study");
+    const nextSec = state.section === "study" ? "quiz" : state.section === "quiz" ? "gaokao" : "study";
+    switchSection(nextSec);
   });
 
   // 移动端抽屉、顶栏字号调节与筛选面板开关
@@ -5652,6 +8217,17 @@
           renderQuizWorkspace();
           scrollEl.scrollTo({ top: 0, behavior: "smooth" });
         }
+      } else if (state.section === "gaokao" && state.gkViewMode === "card" && state.currentGaokao) {
+        const list = getFilteredGaokaoQuestions();
+        if (dx < 0 && state.gkIndex < list.length - 1) {
+          state.gkIndex++;
+          renderGaokaoWorkspace();
+          scrollEl.scrollTo({ top: 0, behavior: "smooth" });
+        } else if (dx > 0 && state.gkIndex > 0) {
+          state.gkIndex--;
+          renderGaokaoWorkspace();
+          scrollEl.scrollTo({ top: 0, behavior: "smooth" });
+        }
       }
     }, { passive: true });
   })();
@@ -5675,41 +8251,17 @@
     renderSidebar();
   });
 
-  // 文件导入按钮与拖放
-  document.getElementById("importBtn").addEventListener("click", () => {
-    document.getElementById("fileInput").click();
-  });
-  document.getElementById("fileInput").addEventListener("change", e => {
-    handleFilesImport(e.target.files);
-    e.target.value = "";
-  });
 
-  let dragDepth = 0;
-  window.addEventListener("dragenter", e => {
-    e.preventDefault();
-    dragDepth++;
-    document.getElementById("dragOverlay").classList.add("active");
-  });
-  window.addEventListener("dragleave", e => {
-    e.preventDefault();
-    dragDepth = Math.max(0, dragDepth - 1);
-    if (dragDepth === 0) document.getElementById("dragOverlay").classList.remove("active");
-  });
-  window.addEventListener("dragover", e => e.preventDefault());
-  window.addEventListener("drop", e => {
-    e.preventDefault();
-    dragDepth = 0;
-    document.getElementById("dragOverlay").classList.remove("active");
-    if (e.dataTransfer?.files?.length) {
-      handleFilesImport(e.dataTransfer.files);
-    }
-  });
 
   // 键盘快捷键（支持知识点学习与刷题双模式）
   document.addEventListener("keydown", e => {
     const activeTag = document.activeElement?.tagName;
     if (activeTag === "INPUT" || activeTag === "TEXTAREA" || activeTag === "SELECT") {
       if (e.key === "Escape" && state.filterPageOpen) setFilterPageOpen(false);
+      return;
+    }
+    if (document.getElementById("imgLightbox")?.classList.contains("open")) {
+      if (e.key === "Escape") closeImageLightbox();
       return;
     }
     if (document.getElementById("formatModal").classList.contains("open")) {
@@ -5720,6 +8272,7 @@
       if (e.key === "Escape") setFilterPageOpen(false);
       return;
     }
+    if (state.view === "home") return;
 
     if (state.section === "study") {
       if (state.noteViewMode !== "card" || !state.currentNotes) return;
@@ -5753,6 +8306,41 @@
         saveStore();
         renderSidebar();
         renderStudyWorkspace();
+      }
+      return;
+    }
+
+    // 高考题模式快捷键
+    if (state.section === "gaokao") {
+      if (state.gkViewMode !== "card" || !state.currentGaokao) return;
+      const filteredQ = getFilteredGaokaoQuestions();
+      if (filteredQ.length === 0) return;
+      const q = filteredQ[state.gkIndex];
+      if (!q) return;
+
+      if (e.key === "ArrowLeft") {
+        if (state.gkIndex > 0) {
+          state.gkIndex--;
+          renderGaokaoWorkspace();
+          document.querySelector(".workspace-scroll")?.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      } else if (e.key === "ArrowRight") {
+        if (state.gkIndex < filteredQ.length - 1) {
+          state.gkIndex++;
+          renderGaokaoWorkspace();
+          document.querySelector(".workspace-scroll")?.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      } else if (q.type === "choice") {
+        const prog = getGaokaoProgress(q.id);
+        if (prog && prog.userAnswer) return;
+        const keyMap = { a: "A", b: "B", c: "C", d: "D", "1": "A", "2": "B", "3": "C", "4": "D" };
+        const letter = keyMap[e.key.toLowerCase()];
+        if (letter && q.options && q.options[["A", "B", "C", "D"].indexOf(letter)] !== undefined) {
+          handleGaokaoChoiceSelect(q.id, letter);
+        }
+      } else if (e.key === "Enter" && q.type === "short") {
+        state.gkRevealedShort[q.id] = !state.gkRevealedShort[q.id];
+        renderGaokaoWorkspace();
       }
       return;
     }
@@ -5800,7 +8388,7 @@
       document.getElementById("workspace").innerHTML = `
         <div class="empty-card">
           <h2>未检测到章节索引文件</h2>
-          <p>请确保 <code>banks/manifest.js</code> 与 <code>notes/manifest.js</code> 位于本 HTML 同级目录下，或者点击左下角直接导入本地文件。</p>
+          <p>请确保 <code>banks/manifest.js</code> 与 <code>notes/manifest.js</code> 位于本 HTML 同级目录下。</p>
         </div>`;
       return;
     }
@@ -5810,10 +8398,15 @@
     const preferredId = state.store.lastChapterId;
     const preferredMeta = getChapterMeta(preferredId);
     const firstReady = state.manifest.find(m => m.noteReady || m.ready) || state.manifest[0];
-    const startId = preferredMeta ? preferredMeta.id : firstReady.id;
+    const startId = preferredMeta ? preferredMeta.id : (firstReady ? firstReady.id : null);
+    state.currentChapterId = startId;
     state.expandedChapterId = startId;
-    renderSidebar();
-    selectChapter(startId);
+    const firstGk = state.gaokaoManifest[0];
+    state.currentGaokaoId = getGaokaoMeta(state.store.lastGaokaoId)
+      ? state.store.lastGaokaoId
+      : (firstGk ? firstGk.id : null);
+    state.expandedGaokaoId = state.currentGaokaoId;
+    showHomePage();
   }
 
   init();
